@@ -1,0 +1,25 @@
+{
+  "name": "bank-el-haz",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "بنك الحظ — لعبة لوحية عربية متعددة اللاعبين، موقع ثابت بلا خادم تطبيقي (Vanilla JS + PeerJS).",
+  "scripts": {
+    "lint": "eslint js tools scripts",
+    "test": "node tools/test-engine.mjs && node tools/audit.mjs",
+    "test:engine": "node tools/test-engine.mjs",
+    "test:ui": "node tools/test-ui-local.mjs",
+    "test:online": "node tools/test-online.mjs",
+    "test:migration": "node tools/test-migration.mjs",
+    "test:all": "npm run test && npm run test:ui && npm run test:online && npm run test:migration",
+    "build": "node scripts/build.mjs",
+    "serve": "node tools/serve.mjs 8080",
+    "preview:dist": "node scripts/serve-dist.mjs 8080"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

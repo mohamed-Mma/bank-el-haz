@@ -1,0 +1,157 @@
+/* ============ بنك الحظ — أنماط الميزات الجديدة ============ */
+/* مؤشر الاتصال */
+.chip.conn { display: inline-flex; align-items: center; gap: 6px; }
+.chip.conn::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #8fd8a8; box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
+.chip.conn.warn::before { background: #f3c14a; }
+.chip.conn.bad::before { background: #ff8f8f; }
+
+#conn-banner { margin-bottom: 10px; }
+
+/* علامة الرهن على اللوحة */
+.tile.mortgaged::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg, rgba(120,20,20,.18) 0 4px, transparent 4px 8px);
+  pointer-events: none;
+  border-radius: inherit;
+}
+.tile .mortgage-tag {
+  position: absolute; inset-block-start: 2px; inset-inline-end: 2px;
+  background: #8a1116; color: #fff;
+  font-size: clamp(4px, .8vw, 8px); line-height: 1;
+  padding: 1px 3px; border-radius: 3px; z-index: 3;
+  font-weight: 700;
+}
+
+/* لوحة اللاعبين */
+.pp-conn { width: 8px; height: 8px; border-radius: 50%; margin-inline-start: auto; }
+.pp-conn.on { background: #3fbb6a; box-shadow: 0 0 0 2px rgba(63,187,106,.25); }
+.pp-conn.off { background: #b3b3b3; }
+.pp-you { font-size: 10px; background: #123a80; color: #fff; border-radius: 6px; padding: 1px 5px; }
+.pp-badge.debt { background: #ffe9e9; color: #8a1116; border: 1px solid #e2a3a3; }
+.pp-prop.mortgaged { opacity: .55; text-decoration: line-through; }
+
+/* بطاقة العقار */
+.property-card.is-mortgaged .pc-band { filter: grayscale(.35); }
+.pc-mortgage-flag { margin-inline-start: auto; background: #8a1116; color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 6px; }
+.tag-mini { font-size: 9px; background: #8a1116; color: #fff; border-radius: 4px; padding: 1px 4px; }
+
+/* أدوات البنك */
+.bank-actions { display: grid; gap: 6px; margin: 8px 0; }
+.deck-mini.country { background: linear-gradient(180deg, #1f8a5b, #14603a); }
+.deck-strip { display: grid; gap: 6px; grid-template-columns: 1fr; }
+
+/* التجارة */
+.trade-banner {
+  background: #fff6d6; border: 1px solid #e0c169; color: #7a4f0e;
+  border-radius: 10px; padding: 8px 10px; margin: 8px 0; font-size: 13px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.trade-banner .row { gap: 6px; }
+.trade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.trade-side { border: 1px solid #e2d5b6; border-radius: 12px; padding: 10px; background: #fffdf6; }
+.trade-side h4 { margin: 0 0 6px; color: var(--navy); font-size: 14px; }
+.trade-list { display: flex; flex-direction: column; gap: 4px; max-height: 220px; overflow: auto; }
+.trade-item { display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 3px 4px; border-radius: 6px; }
+.trade-item:hover { background: #f5ecd8; }
+.trade-item img { width: 18px; height: 12px; object-fit: cover; border-radius: 2px; }
+.trade-item input { accent-color: #123a80; }
+.trade-cash { margin-top: 8px; display: flex; align-items: center; gap: 6px; }
+.trade-cash input { width: 100px; }
+
+/* القروض والرهن */
+.loan-card { border: 1px solid #e2d5b6; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; background: #fffdf6; }
+.loan-card .loan-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.loan-card .loan-meta { font-size: 12px; color: var(--muted); }
+.loan-form { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; margin: 10px 0; }
+.loan-form input { width: 130px; }
+.debt-line { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #e2d5b6; font-size: 13px; }
+
+/* التقارير */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+.stat-box { background: #fffdf6; border: 1px solid #e2d5b6; border-radius: 10px; padding: 8px 10px; }
+.stat-box b { display: block; font-size: 18px; color: var(--navy); }
+.stat-box span { font-size: 12px; color: var(--muted); }
+
+/* النتائج */
+.results-summary { margin-bottom: 12px; }
+.results-summary .rs-line { display: flex; justify-content: space-between; padding: 4px 2px; border-bottom: 1px dashed rgba(255,255,255,.2); font-size: 13px; }
+
+/* تفاصيل القواعد */
+.rules-details { margin-top: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 8px 10px; }
+.rules-details summary { cursor: pointer; font-weight: 700; }
+.diag-box { font-size: 12px; line-height: 1.8; color: #e7eeff; margin-top: 8px; word-break: break-word; }
+
+/* اللوبي */
+.lobby-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+.lobby-host-tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 10px 0; padding: 8px 10px; background: rgba(255,255,255,.08); border-radius: 10px; }
+.switch { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.inline-field { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.lobby-player .lp-actions { display: flex; gap: 6px; margin-inline-start: auto; }
+.lobby-player .lp-ready { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: #e9f8ef; color: #14603a; }
+.lobby-player .lp-ready.no { background: #fff2d6; color: #7a4f0e; }
+
+/* شاشة التحميل */
+.boot-overlay {
+  position: fixed; inset: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #08122a, #12315f);
+  transition: opacity .3s ease;
+}
+.boot-overlay.hidden { display: none; }
+.boot-card { text-align: center; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.boot-spinner {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,.25); border-top-color: var(--gold);
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* شاشة التوقف */
+.pause-overlay {
+  position: fixed; inset: 0; z-index: 800;
+  background: rgba(6, 16, 36, .82);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.pause-overlay.hidden { display: none; }
+.pause-card {
+  background: var(--paper); border-radius: 16px; padding: 20px;
+  max-width: 520px; width: 100%; box-shadow: var(--shadow);
+}
+.pause-card h2 { color: var(--red); margin-top: 0; }
+
+/* الشرح التفاعلي */
+.tut-body { min-height: 150px; }
+.tut-step { display: none; }
+.tut-step.active { display: block; }
+.tut-dots { display: flex; gap: 6px; justify-content: center; margin: 10px 0; }
+.tut-dots i { width: 8px; height: 8px; border-radius: 50%; background: #d8cbb0; }
+.tut-dots i.on { background: #123a80; }
+.tut-icon { display: flex; justify-content: center; margin-bottom: 8px; }
+
+/* إعدادات */
+.settings-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed #e2d5b6; }
+.settings-row:last-child { border-bottom: 0; }
+.settings-row input[type="range"] { width: 140px; }
+
+@media (max-width: 700px) {
+  .trade-grid { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .topbar { flex-wrap: wrap; }
+  .bank-actions { grid-template-columns: 1fr 1fr; }
+  .deck-strip { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot-spinner { animation: none; border-top-color: rgba(255,255,255,.6); }
+}
+body.reduced-motion * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+
+/* أزرار شفافة داخل النوافذ الفاتحة: نص داكن حتى يكون واضحاً */
+.modal .btn.ghost, .pause-card .btn.ghost {
+  --btn-bg: #ffffff;
+  --btn-fg: var(--navy);
+  border-color: rgba(18, 58, 128, .35);
+  box-shadow: none;
+}
+.modal .btn.ghost:hover, .pause-card .btn.ghost:hover { background: #eef4ff; }
+.modal .btn.ghost:disabled { color: #8a7c63; }

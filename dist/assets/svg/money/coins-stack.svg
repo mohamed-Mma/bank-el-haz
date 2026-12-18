@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 50" width="60" height="49.8" role="img" aria-label="أكوام عملات">
+    <defs><linearGradient id="stackGrad10" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#c9971a"/></linearGradient></defs>
+    <ellipse cx="30" cy="40" rx="24" ry="8" fill="#000" opacity=".18"/>
+    <g stroke="#8a6408" stroke-width="1.2" fill="url(#stackGrad10)">
+      <ellipse cx="30" cy="34" rx="20" ry="7"/><rect x="10" y="27" width="40" height="7" fill="#e0b52a"/>
+      <ellipse cx="30" cy="27" rx="20" ry="7"/>
+      <rect x="12" y="20" width="36" height="7" fill="#e8bf33"/><ellipse cx="30" cy="20" rx="18" ry="6.5"/>
+      <rect x="15" y="14" width="30" height="6" fill="#f0ca45"/><ellipse cx="30" cy="14" rx="15" ry="5.5"/>
+    </g></svg>

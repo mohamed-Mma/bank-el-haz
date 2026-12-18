@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" >
+    <rect x="1" y="1" width="98" height="98" rx="6" fill="#fffdf6" stroke="#8a7a5c" stroke-width="2"/>
+    <circle cx="50" cy="42" r="28" fill="#d84343" opacity=".16"/>
+    <g transform="translate(38 30) scale(1)"><path d="M12 20V4M6 10l6-6 6 6" fill="none" stroke="#d84343" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="50" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#4a3b22" font-family="'Cairo',system-ui">اذهب للسجن</text></svg>

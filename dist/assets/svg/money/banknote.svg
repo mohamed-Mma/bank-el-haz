@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 44" width="80" height="44" role="img" aria-label="ورقة نقدية">
+    <defs><linearGradient id="noteGrad11" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bfe3c8"/><stop offset="1" stop-color="#6fae86"/></linearGradient></defs>
+    <rect x="1" y="1" width="78" height="42" rx="4" fill="url(#noteGrad11)" stroke="#3c6b50" stroke-width="1.4"/>
+    <rect x="6" y="6" width="68" height="32" rx="2" fill="none" stroke="#3c6b50" stroke-width="1" opacity=".6"/>
+    <circle cx="40" cy="22" r="10" fill="#e9f5ec" stroke="#3c6b50" stroke-width="1"/>
+    <text x="40" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#2f5b43">١٠٠</text>
+    <rect x="10" y="10" width="10" height="24" rx="2" fill="#f5fbf6" opacity=".8"/>
+    <rect x="60" y="10" width="10" height="24" rx="2" fill="#f5fbf6" opacity=".8"/></svg>

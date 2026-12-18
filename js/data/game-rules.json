@@ -1,0 +1,145 @@
+{
+  "startingBalance": 1500,
+  "salary": 200,
+  "minPlayers": 2,
+  "maxPlayers": 4,
+  "boardSize": 40,
+  "housesMax": 3,
+  "hotelAllowed": true,
+  "rentFactors": {
+    "0": 1,
+    "1": 2,
+    "2": 3,
+    "3": 5,
+    "hotel": 8
+  },
+  "fullSetRentMultiplier": 2,
+  "sellHouseRatio": 0.5,
+  "jailBail": 100,
+  "jailMaxTurns": 2,
+  "maxDoubles": 3,
+  "passStartBonus": true,
+  "bank": {
+    "name": "بنك الحظ المركزي",
+    "initialTreasury": 100000,
+    "unlimited": false
+  },
+  "tiers": {
+    "starter": {
+      "ar": "مبتدئ",
+      "price": 100,
+      "baseRent": 15,
+      "devCost": 40
+    },
+    "normal": {
+      "ar": "عادي",
+      "price": 150,
+      "baseRent": 20,
+      "devCost": 50
+    },
+    "medium": {
+      "ar": "متوسط",
+      "price": 200,
+      "baseRent": 30,
+      "devCost": 75
+    },
+    "mediumPlus": {
+      "ar": "متوسط+",
+      "price": 220,
+      "baseRent": 35,
+      "devCost": 85
+    },
+    "strong": {
+      "ar": "قوي",
+      "price": 250,
+      "baseRent": 40,
+      "devCost": 100
+    },
+    "veryStrong": {
+      "ar": "قوي جداً",
+      "price": 300,
+      "baseRent": 50,
+      "devCost": 125
+    },
+    "rare": {
+      "ar": "نادر",
+      "price": 350,
+      "baseRent": 60,
+      "devCost": 150
+    },
+    "legendary": {
+      "ar": "أسطوري",
+      "price": 400,
+      "baseRent": 75,
+      "devCost": 180
+    }
+  },
+  "levels": {
+    "normal": {
+      "ar": "عادي",
+      "price": 150,
+      "baseRent": 20,
+      "devCost": 50
+    },
+    "medium": {
+      "ar": "متوسط",
+      "price": 200,
+      "baseRent": 30,
+      "devCost": 75
+    },
+    "strong": {
+      "ar": "قوي",
+      "price": 250,
+      "baseRent": 40,
+      "devCost": 100
+    },
+    "veryStrong": {
+      "ar": "قوي جداً",
+      "price": 300,
+      "baseRent": 50,
+      "devCost": 125
+    },
+    "rare": {
+      "ar": "نادر",
+      "price": 350,
+      "baseRent": 60,
+      "devCost": 150
+    }
+  },
+  "mortgage": {
+    "enabled": true,
+    "ratio": 0.5,
+    "interestRate": 0.1,
+    "feePercent": 0.05,
+    "requireNoBuildings": true
+  },
+  "loans": {
+    "enabled": true,
+    "minAmount": 100,
+    "maxAmount": 800,
+    "maxActive": 2,
+    "maxTotalDebt": 1200,
+    "interestRate": 0.15,
+    "termTurns": 24,
+    "autoCollect": true
+  },
+  "trading": {
+    "enabled": true,
+    "maxCash": 10000,
+    "allowDuringAnyPhase": true
+  },
+  "sellToBank": {
+    "enabled": true,
+    "ratio": 0.7,
+    "requireNoBuildings": false
+  },
+  "building": {
+    "requireFullGroup": true,
+    "evenBuild": false,
+    "hotelRequiresMaxHouses": true
+  },
+  "cards": {
+    "countryDeck": true,
+    "reshuffleDiscard": true
+  }
+}

@@ -1,0 +1,148 @@
+/* ============ الكروت والنوافذ ============ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 12, 30, .72);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 300;
+}
+.modal-backdrop.open { display: flex; animation: fade-in .18s ease; }
+
+.modal {
+  background: #fffdf6;
+  border-radius: 18px;
+  border: 3px solid var(--gold);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+  width: min(560px, 96vw);
+  max-height: 92vh;
+  overflow: auto;
+  padding: 16px;
+  position: relative;
+  animation: modal-pop .22s ease;
+}
+.modal.wide { width: min(880px, 96vw); }
+.modal .modal-close {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  background: #f1e6cd;
+  border: none;
+  border-radius: 8px;
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  cursor: pointer;
+  color: #5b4a2c;
+}
+.modal .modal-close:hover { background: #e6d7b6; }
+.modal h2 { margin: 4px 0 10px; color: var(--navy); font-size: 20px; }
+
+/* كرت اللعب */
+.play-card {
+  position: relative;
+  width: min(300px, 82vw);
+  margin: 6px auto 12px;
+  border-radius: 16px;
+  padding: 12px;
+  background: linear-gradient(170deg, #fffdf6, #f6ecd6);
+  border: 3px solid #b99a58;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .35);
+  transform-style: preserve-3d;
+  animation: card-flip .55s ease;
+  text-align: center;
+}
+.play-card.court { border-color: #8a1a22; background: linear-gradient(170deg, #fff6f4, #f6dede); }
+.play-card.luck { border-color: #1c53b0; background: linear-gradient(170deg, #f4f8ff, #dfeaff); }
+.play-card .pc-deck {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.play-card.court .pc-deck { background: #8a1a22; }
+.play-card.luck .pc-deck { background: #1c53b0; }
+.play-card .pc-art { width: 62%; margin: 2px auto 4px; display: block; }
+.play-card .pc-title { font-size: 19px; font-weight: 900; color: var(--navy); margin: 4px 0; }
+.play-card .pc-desc { font-size: 13.5px; line-height: 1.7; color: #43371f; min-height: 44px; }
+.play-card .pc-effect {
+  margin-top: 8px;
+  font-weight: 900;
+  font-size: 15px;
+  padding: 6px;
+  border-radius: 9px;
+  background: rgba(246, 201, 69, .25);
+  border: 1px dashed #b99a58;
+  color: #7a4f0e;
+}
+.play-card .pc-effect.gain { background: rgba(47, 158, 88, .16); color: #14603a; border-color: #2f9e58; }
+.play-card .pc-effect.pay { background: rgba(214, 31, 38, .12); color: #a80f15; border-color: #d61f26; }
+.play-card .pc-corner { position: absolute; width: 26px; height: 26px; opacity: .85; }
+.play-card .pc-corner.tl { inset-block-start: 6px; inset-inline-start: 6px; }
+.play-card .pc-corner.br { inset-block-end: 6px; inset-inline-end: 6px; transform: rotate(180deg); }
+
+/* بطاقة العقار */
+.property-card {
+  width: min(360px, 88vw);
+  margin: 4px auto 12px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid #b99a58;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .3);
+  background: #fffdf6;
+  animation: card-flip .5s ease;
+}
+.property-card .pc-band { padding: 8px 10px; color: #fff; display: flex; align-items: center; gap: 8px; font-weight: 800; }
+.property-card .pc-band .flag { width: 38px; height: auto; border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.property-card .pc-body { padding: 12px; text-align: center; }
+.property-card .pc-body .flag-big { width: 92px; margin: 0 auto 8px; display: block; border-radius: 5px; box-shadow: 0 3px 8px rgba(0,0,0,.3); }
+.property-card .pc-body h3 { margin: 0 0 2px; font-size: 22px; color: var(--navy); }
+.property-card .pc-body .en { font-size: 12px; color: var(--muted); letter-spacing: .5px; margin-bottom: 8px; }
+.property-card .pc-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.property-card .pc-row { background: #f7f0de; border-radius: 8px; padding: 6px; font-size: 12px; color: var(--muted); }
+.property-card .pc-row b { display: block; font-size: 15px; color: var(--navy); }
+.property-card .pc-owner { margin-top: 8px; font-weight: 800; font-size: 13px; padding: 5px; border-radius: 8px; background: #eef4ff; color: #1c4b9a; }
+.property-card .pc-actions { display: flex; gap: 8px; justify-content: center; padding: 0 12px 14px; flex-wrap: wrap; }
+.property-card .pc-note { font-size: 11.5px; color: #8a5a12; background: #fff6d6; border-radius: 8px; padding: 5px 8px; margin-top: 8px; }
+
+/* مجموعة الألوان */
+.group-legend { display: flex; flex-wrap: wrap; gap: 8px; }
+.group-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: #43371f; background: #f7f0de; border-radius: 999px; padding: 3px 9px; }
+.group-pill i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+/* شريط الكروت في اللوحة */
+.deck-strip { display: flex; gap: 8px; }
+.deck-mini {
+  flex: 1 1 0;
+  border-radius: 10px;
+  padding: 7px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  border: 2px solid rgba(0, 0, 0, .2);
+}
+.deck-mini.court { background: linear-gradient(180deg, #b3242c, #7d1119); }
+.deck-mini.luck { background: linear-gradient(180deg, #2f6fd0, #14418c); }
+.deck-mini svg { width: 20px; height: 20px; display: block; margin: 0 auto 2px; }
+
+/* قائمة الممتلكات */
+.owned-list { display: flex; flex-direction: column; gap: 6px; max-height: 320px; overflow: auto; }
+.owned-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 9px; background: #f7f0de; border: 1px solid #e3d3ac; cursor: pointer; }
+.owned-item:hover { background: #f0e5c8; }
+.owned-item img { width: 24px; border-radius: 2px; }
+.owned-item .oi-name { font-weight: 800; font-size: 13px; color: var(--navy); }
+.owned-item .oi-meta { font-size: 11px; color: var(--muted); margin-inline-start: auto; text-align: end; }
+
+/* اختيار الوجهة */
+.dest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 7px; max-height: 340px; overflow: auto; padding: 4px; }
+.dest-item { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px; border-radius: 9px; background: #f7f0de; border: 2px solid #e3d3ac; cursor: pointer; font-size: 11px; font-weight: 700; color: #43371f; }
+.dest-item:hover { border-color: var(--gold); background: #fff6d6; }
+.dest-item img { width: 40px; border-radius: 3px; }

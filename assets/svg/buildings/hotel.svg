@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 34" width="44" height="28.6" role="img" aria-label="فندق">
+    <path d="M26 2l23 12H3z" fill="#8e44ad" stroke="#5b2c6f" stroke-width="1.6"/>
+    <rect x="6" y="14" width="40" height="17" fill="#f4e8f7" stroke="#5b2c6f" stroke-width="1.6"/>
+    <g fill="#5b2c6f"><rect x="11" y="18" width="5" height="5"/><rect x="20" y="18" width="5" height="5"/><rect x="29" y="18" width="5" height="5"/><rect x="38" y="18" width="5" height="5"/></g>
+    <rect x="23" y="24" width="7" height="7" fill="#8e44ad"/></svg>

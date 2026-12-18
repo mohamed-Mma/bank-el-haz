@@ -1,0 +1,327 @@
+[
+  {
+    "id": "country-dz",
+    "propertyId": "dz",
+    "title": "الجزائر",
+    "en": "Algeria",
+    "flag": "dz",
+    "description": "كرت دولة الجزائر — سعر الشراء 150 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-iq",
+    "propertyId": "iq",
+    "title": "العراق",
+    "en": "Iraq",
+    "flag": "iq",
+    "description": "كرت دولة العراق — سعر الشراء 200 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-ma",
+    "propertyId": "ma",
+    "title": "المغرب",
+    "en": "Morocco",
+    "flag": "ma",
+    "description": "كرت دولة المغرب — سعر الشراء 400 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-fr",
+    "propertyId": "fr",
+    "title": "فرنسا",
+    "en": "France",
+    "flag": "fr",
+    "description": "كرت دولة فرنسا — سعر الشراء 250 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-sd",
+    "propertyId": "sd",
+    "title": "السودان",
+    "en": "Sudan",
+    "flag": "sd",
+    "description": "كرت دولة السودان — سعر الشراء 300 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-ke",
+    "propertyId": "ke",
+    "title": "كينيا",
+    "en": "Kenya",
+    "flag": "ke",
+    "description": "كرت دولة كينيا — سعر الشراء 150 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-om",
+    "propertyId": "om",
+    "title": "عُمان",
+    "en": "Oman",
+    "flag": "om",
+    "description": "كرت دولة عُمان — سعر الشراء 200 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-ae",
+    "propertyId": "ae",
+    "title": "الإمارات",
+    "en": "United Arab Emirates",
+    "flag": "ae",
+    "description": "كرت دولة الإمارات — سعر الشراء 150 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-eg",
+    "propertyId": "eg",
+    "title": "مصر",
+    "en": "Egypt",
+    "flag": "eg",
+    "description": "كرت دولة مصر — سعر الشراء 250 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-jo",
+    "propertyId": "jo",
+    "title": "الأردن",
+    "en": "Jordan",
+    "flag": "jo",
+    "description": "كرت دولة الأردن — سعر الشراء 250 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-ldn",
+    "propertyId": "ldn",
+    "title": "لندن",
+    "en": "London",
+    "flag": "gb",
+    "description": "كرت دولة لندن — سعر الشراء 250 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-bgd",
+    "propertyId": "bgd",
+    "title": "بغداد",
+    "en": "Baghdad",
+    "flag": "iq",
+    "description": "كرت دولة بغداد — سعر الشراء 200 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-za",
+    "propertyId": "za",
+    "title": "جنوب أفريقيا",
+    "en": "South Africa",
+    "flag": "za",
+    "description": "كرت دولة جنوب أفريقيا — سعر الشراء 350 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-ca",
+    "propertyId": "ca",
+    "title": "كندا",
+    "en": "Canada",
+    "flag": "ca",
+    "description": "كرت دولة كندا — سعر الشراء 300 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-mx",
+    "propertyId": "mx",
+    "title": "المكسيك",
+    "en": "Mexico",
+    "flag": "mx",
+    "description": "كرت دولة المكسيك — سعر الشراء 400 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-bh",
+    "propertyId": "bh",
+    "title": "البحرين",
+    "en": "Bahrain",
+    "flag": "bh",
+    "description": "كرت دولة البحرين — سعر الشراء 250 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-ar",
+    "propertyId": "ar",
+    "title": "الأرجنتين",
+    "en": "Argentina",
+    "flag": "ar",
+    "description": "كرت دولة الأرجنتين — سعر الشراء 200 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-pt",
+    "propertyId": "pt",
+    "title": "البرتغال",
+    "en": "Portugal",
+    "flag": "pt",
+    "description": "كرت دولة البرتغال — سعر الشراء 300 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-kw",
+    "propertyId": "kw",
+    "title": "الكويت",
+    "en": "Kuwait",
+    "flag": "kw",
+    "description": "كرت دولة الكويت — سعر الشراء 220 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-gb",
+    "propertyId": "gb",
+    "title": "بريطانيا",
+    "en": "Britain",
+    "flag": "gb",
+    "description": "كرت دولة بريطانيا — سعر الشراء 300 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-es",
+    "propertyId": "es",
+    "title": "إسبانيا",
+    "en": "Spain",
+    "flag": "es",
+    "description": "كرت دولة إسبانيا — سعر الشراء 250 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-lb",
+    "propertyId": "lb",
+    "title": "لبنان",
+    "en": "Lebanon",
+    "flag": "lb",
+    "description": "كرت دولة لبنان — سعر الشراء 300 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-de",
+    "propertyId": "de",
+    "title": "ألمانيا",
+    "en": "Germany",
+    "flag": "de",
+    "description": "كرت دولة ألمانيا — سعر الشراء 150 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-sn",
+    "propertyId": "sn",
+    "title": "السنغال",
+    "en": "Senegal",
+    "flag": "sn",
+    "description": "كرت دولة السنغال — سعر الشراء 100 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  },
+  {
+    "id": "country-br",
+    "propertyId": "br",
+    "title": "البرازيل",
+    "en": "Brazil",
+    "flag": "br",
+    "description": "كرت دولة البرازيل — سعر الشراء 100 جنيه.",
+    "art": "flag",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  }
+]

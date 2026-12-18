@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2450">
+<meta name="description" content="بنك الحظ — لعبة لوحية مصرية أونلاين: لعب محلي وأونلاين عبر PeerJS، كروت دولة ومحكمة وحظ، بنك مركزي، رهن وقروض وتجارة بين اللاعبين، ورسومات SVG.">
+<title>بنك الحظ — Bank El Haz</title>
+<link rel="icon" href="assets/svg/money/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/board.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/lobby.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/features.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/svg/money/coin.svg" alt="" width="42" height="42">
+      <div class="brand-text">
+        <b>بنك الحظ</b>
+        <span>BANK EL HAZ</span>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <span class="chip hidden" id="chip-conn" title="جودة الاتصال">—</span>
+    <span class="chip" id="chip-mode" title="وضع اللعب">محلي</span>
+    <span class="chip gold hidden" id="chip-room" title="رمز الغرفة">—</span>
+    <span class="chip" id="chip-turn" title="الدور">—</span>
+    <button class="btn ghost sm" id="btn-sound" type="button" title="تشغيل/إيقاف الصوت" aria-label="تشغيل أو إيقاف الصوت">🔊</button>
+    <button class="btn ghost sm" id="btn-settings" type="button" title="الإعدادات" aria-label="الإعدادات">⚙</button>
+    <button class="btn ghost sm hidden" id="btn-home" type="button" title="القائمة الرئيسية">القائمة</button>
+  </header>
+
+  <div id="conn-banner" class="status-banner warn hidden" role="status" aria-live="polite"></div>
+
+  <!-- ============ القائمة الرئيسية ============ -->
+  <section class="screen active" id="screen-menu">
+    <div class="menu-hero">
+      <div class="menu-deco chest" id="deco-chest"></div>
+      <div class="menu-deco notes" id="deco-notes"></div>
+      <div class="menu-deco dice" id="deco-dice"></div>
+      <div class="menu-deco bank" id="deco-bank"></div>
+      <div class="logo" id="menu-logo"></div>
+      <p class="tagline">لعبة لوحية مصرية كاملة: اشترِ الدول، ابنِ البيوت والفنادق، ارهن واقترض وتاجر مع اللاعبين، واسحب كروت الدولة والمحكمة والحظ. العب محلياً أو أونلاين مع أصحابك.</p>
+      <div class="menu-actions">
+        <button class="btn gold lg" id="btn-new-game" type="button">لعبة جديدة</button>
+        <button class="btn ghost lg hidden" id="btn-resume" type="button">متابعة اللعبة المحفوظة</button>
+        <button class="btn ghost lg" id="btn-tutorial" type="button">الشرح التفاعلي</button>
+        <button class="btn ghost lg" id="btn-help" type="button">كيف تلعب</button>
+        <button class="btn ghost lg" id="btn-history" type="button">سجل الألعاب</button>
+      </div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="feature-card">
+        <b>لعب محلي</b>
+        <span>٢ إلى ٤ لاعبين على نفس الجهاز، بنفس القواعد الكاملة.</span>
+      </div>
+      <div class="feature-card">
+        <b>لعب أونلاين</b>
+        <span>غرفة برمز من ٤ حروف، المضيف هو المتحكم الرسمي، مع إعادة اتصال تلقائية وترحيل مضيف.</span>
+      </div>
+      <div class="feature-card">
+        <b>بنك مركزي متقدم</b>
+        <span>خزينة، رهن، قروض بفائدة، تقارير مالية، وكل عملية مسجّلة في دفتر المعاملات.</span>
+      </div>
+      <div class="feature-card">
+        <b>٣ أنظمة كروت</b>
+        <span>كروت الدولة لكل عقار، ١٧ كرت محكمة، ١٨ كرت حظ — وكل كرت ينفّذ تأثيره فعلياً.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ اختيار الوضع ============ -->
+  <section class="screen" id="screen-mode">
+    <div class="panel" style="max-width:900px;margin:0 auto">
+      <h2>اختر وضع اللعب</h2>
+      <p class="muted">اختر الوضع قبل بدء اللعبة. كل القواعد تعمل في الوضعين.</p>
+      <div class="mode-grid">
+        <div class="mode-card" id="mode-local" role="button" tabindex="0">
+          <div id="mode-local-icon"></div>
+          <b>لعب محلي</b>
+          <span>٢ إلى ٤ لاعبين على نفس الجهاز، الدور ينتقل بينهم بالتناوب.</span>
+          <div class="tag">بدون إنترنت</div>
+        </div>
+        <div class="mode-card" id="mode-online" role="button" tabindex="0">
+          <div id="mode-online-icon"></div>
+          <b>لعب أونلاين</b>
+          <span>أنشئ غرفة وشارك رمزها، أو انضم لغرفة صاحبك. المضيف يدير اللعبة.</span>
+          <div class="tag">PeerJS + WebRTC</div>
+        </div>
+      </div>
+      <div class="row end" style="margin-top:14px">
+        <button class="btn ghost" id="mode-back" type="button">رجوع</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ إعداد اللاعبين (محلي) ============ -->
+  <section class="screen" id="screen-setup">
+    <div class="panel" style="max-width:720px;margin:0 auto">
+      <h2>إعداد اللاعبين</h2>
+      <p class="muted">أدخل أسماء اللاعبين (٢ إلى ٤). كل لاعب يبدأ برصيد قابل للتعديل.</p>
+      <div id="setup-players"></div>
+      <div class="row" style="margin:10px 0 4px">
+        <button class="btn ghost sm" id="setup-add" type="button">إضافة لاعب</button>
+        <button class="btn ghost sm" id="setup-remove" type="button">حذف لاعب</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div class="field grow">
+          <label for="setup-balance">رصيد البداية لكل لاعب</label>
+          <select id="setup-balance">
+            <option value="1000">١٠٠٠ جنيه</option>
+            <option value="1500" selected>١٥٠٠ جنيه (الافتراضي)</option>
+            <option value="2500">٢٥٠٠ جنيه</option>
+            <option value="4000">٤٠٠٠ جنيه</option>
+          </select>
+        </div>
+        <div class="field grow">
+          <label for="setup-turns">حد الجولات</label>
+          <select id="setup-turns">
+            <option value="0" selected>بدون حد (حتى يفوز آخر لاعب)</option>
+            <option value="150">١٥٠ دوراً</option>
+            <option value="300">٣٠٠ دور</option>
+            <option value="600">٦٠٠ دور</option>
+          </select>
+          <div class="hint">لو انتهى الحد، يفوز صاحب أعلى ثروة.</div>
+        </div>
+      </div>
+      <details class="rules-details">
+        <summary>إعدادات مالية متقدمة (رهن، قروض، تجارة)</summary>
+        <div class="row" style="margin-top:8px">
+          <div class="field grow">
+            <label for="setup-mortgage">نسبة الرهن من سعر العقار</label>
+            <select id="setup-mortgage">
+              <option value="0.4">٤٠٪</option>
+              <option value="0.5" selected>٥٠٪</option>
+              <option value="0.6">٦٠٪</option>
+            </select>
+          </div>
+          <div class="field grow">
+            <label for="setup-loan">أقصى قرض للاعب</label>
+            <select id="setup-loan">
+              <option value="500">٥٠٠ جنيه</option>
+              <option value="800" selected>٨٠٠ جنيه</option>
+              <option value="1200">١٢٠٠ جنيه</option>
+            </select>
+          </div>
+          <div class="field grow">
+            <label for="setup-trade">التجارة بين اللاعبين</label>
+            <select id="setup-trade">
+              <option value="on" selected>مفعّلة</option>
+              <option value="off">موقوفة</option>
+            </select>
+          </div>
+        </div>
+      </details>
+      <div class="row end" style="margin-top:14px">
+        <button class="btn ghost" id="setup-back" type="button">رجوع</button>
+        <button class="btn gold lg" id="setup-start" type="button">ابدأ اللعب</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ إنشاء غرفة ============ -->
+  <section class="screen" id="screen-create">
+    <div class="panel" style="max-width:620px;margin:0 auto">
+      <h2>إنشاء غرفة</h2>
+      <p class="muted">اختر اسمك ولونك، ثم شارك رمز الغرفة مع أصحابك.</p>
+      <div class="field">
+        <label for="create-name">اسمك</label>
+        <input id="create-name" maxlength="18" placeholder="مثال: محمد">
+      </div>
+      <div class="field">
+        <label>لونك</label>
+        <div class="row" id="create-colors"></div>
+      </div>
+      <div class="row end" style="margin-top:14px">
+        <button class="btn ghost" id="create-back" type="button">رجوع</button>
+        <button class="btn gold lg" id="create-go" type="button">إنشاء الغرفة</button>
+      </div>
+      <div id="create-status" style="margin-top:12px"></div>
+      <details class="rules-details" style="margin-top:14px">
+        <summary>تشخيص الاتصال وخوادم ICE</summary>
+        <div id="ice-diag" class="diag-box">—</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ الانضمام لغرفة ============ -->
+  <section class="screen" id="screen-join">
+    <div class="panel" style="max-width:620px;margin:0 auto">
+      <h2>الانضمام إلى غرفة</h2>
+      <p class="muted">أدخل رمز الغرفة المكوّن من ٤ حروف/أرقام.</p>
+      <div class="field">
+        <label for="join-code">رمز الغرفة</label>
+        <input id="join-code" class="code-input" maxlength="4" autocomplete="off" spellcheck="false" placeholder="A3K9">
+      </div>
+      <div class="field">
+        <label for="join-name">اسمك</label>
+        <input id="join-name" maxlength="18" placeholder="مثال: سارة">
+      </div>
+      <div class="field">
+        <label>لونك</label>
+        <div class="row" id="join-colors"></div>
+      </div>
+      <div class="row end" style="margin-top:14px">
+        <button class="btn ghost" id="join-back" type="button">رجوع</button>
+        <button class="btn gold lg" id="join-go" type="button">انضم</button>
+      </div>
+      <div id="join-status" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- ============ اللوبي ============ -->
+  <section class="screen" id="screen-lobby">
+    <div class="lobby-wrap">
+      <div class="room-code-box">
+        <div>
+          <div class="label">رمز الغرفة</div>
+          <div class="code" id="lobby-code">----</div>
+        </div>
+        <div>
+          <div class="label">لاعبون <span id="lobby-count">0</span> / <span id="lobby-max-label">4</span></div>
+          <div class="muted" id="lobby-hint" style="color:#cfe0ff">شارك الرمز مع أصحابك</div>
+        </div>
+        <div class="lobby-tools">
+          <button class="btn ghost sm" id="lobby-copy" type="button">نسخ الرمز</button>
+          <button class="btn ghost sm" id="lobby-share" type="button">مشاركة الرابط</button>
+        </div>
+      </div>
+      <div id="lobby-status"></div>
+      <div class="lobby-players" id="lobby-players"></div>
+      <div class="lobby-host-tools" id="lobby-host-tools">
+        <label class="switch"><input type="checkbox" id="lobby-lock"> <span>إغلاق الغرفة (منع الانضمام)</span></label>
+        <label class="inline-field">أقصى عدد لاعبين
+          <select id="lobby-max">
+            <option value="2">٢</option>
+            <option value="3">٣</option>
+            <option value="4" selected>٤</option>
+          </select>
+        </label>
+        <button class="btn ghost sm" id="lobby-ready" type="button">أنا جاهز</button>
+      </div>
+      <div class="row end">
+        <button class="btn ghost" id="lobby-leave" type="button">خروج</button>
+        <button class="btn gold lg" id="lobby-start" type="button">ابدأ اللعبة</button>
+      </div>
+      <p class="muted" style="margin-top:12px">تنبيه: الاتصال يحتاج خادم إشارات PeerJS العام. لو فشل الاتصال فذلك غالباً بسبب الشبكة أو جدار الحماية، واللعب المحلي يعمل دائماً.</p>
+    </div>
+  </section>
+
+  <!-- ============ اللعبة ============ -->
+  <section class="screen" id="screen-game">
+    <div class="game-layout">
+      <aside class="game-side">
+        <div class="turn-bar">
+          <div class="turn-who" id="turn-who">—</div>
+          <div class="dice-area" id="dice-area"></div>
+          <div class="action-bar" id="action-bar"></div>
+        </div>
+        <div id="trade-banner" class="trade-banner hidden"></div>
+        <div id="players"></div>
+        <div class="log-panel">
+          <h3>سجل الأحداث</h3>
+          <div class="log-list" id="log-list"></div>
+        </div>
+      </aside>
+
+      <div class="board-wrap">
+        <div class="board" id="board" aria-label="لوحة بنك الحظ"></div>
+      </div>
+
+      <aside class="game-bank">
+        <div class="bank-panel">
+          <div class="bp-head">
+            <img src="assets/svg/buildings/bank.svg" alt="" width="30" height="30">
+            <b>بنك الحظ المركزي</b>
+          </div>
+          <div class="bp-treasury"><span id="bank-treasury">—</span><small>جنيه في الخزينة</small></div>
+          <div class="bp-stats">
+            <div class="bp-stat">موزّع للاعبين<b id="bank-distributed">—</b></div>
+            <div class="bp-stat">محصّل من اللاعبين<b id="bank-collected">—</b></div>
+          </div>
+          <div class="muted" style="margin-bottom:4px">آخر المعاملات</div>
+          <div class="bp-tx" id="bank-tx"></div>
+          <button class="btn ghost sm block" id="btn-bank-full" type="button" style="margin-top:8px">كل المعاملات</button>
+        </div>
+        <div class="bank-actions">
+          <button class="btn ghost block" id="btn-loans" type="button">القروض والمديونية</button>
+          <button class="btn ghost block" id="btn-mortgages" type="button">الرهن العقاري</button>
+          <button class="btn ghost block" id="btn-trade" type="button">التجارة مع اللاعبين</button>
+          <button class="btn ghost block" id="btn-reports" type="button">التقرير المالي</button>
+        </div>
+        <div class="deck-strip">
+          <div class="deck-mini country" id="deck-country">كروت الدول<span id="deck-country-count"></span></div>
+          <div class="deck-mini court" id="deck-court">كروت المحكمة<span id="deck-court-count"></span></div>
+          <div class="deck-mini luck" id="deck-luck">كروت حظك<span id="deck-luck-count"></span></div>
+        </div>
+        <button class="btn ghost block" id="btn-my-props" type="button">لوحة عقاراتي</button>
+        <button class="btn ghost block" id="btn-game-log" type="button">سجل اللعبة الكامل</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ النتائج ============ -->
+  <section class="screen" id="screen-results">
+    <div class="results-wrap">
+      <div class="winner-banner" id="winner-banner"></div>
+      <div id="results-summary" class="results-summary"></div>
+      <table class="results-table" id="results-table"></table>
+      <div class="row end" style="margin-top:14px">
+        <button class="btn ghost" id="results-menu" type="button">القائمة الرئيسية</button>
+        <button class="btn gold" id="results-again" type="button">لعبة جديدة</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    بنك الحظ — لعبة لوحية بلا خادم تطبيقي. الأونلاين يعتمد على خادم إشارات PeerJS العام وعلى WebRTC، والمضيف لاعب مثل بقية اللاعبين وليس خادماً موثوقاً.
+  </footer>
+</div>
+
+<!-- شاشة التحميل والأخطاء -->
+<div class="boot-overlay" id="boot-overlay">
+  <div class="boot-card">
+    <img src="assets/svg/money/coin.svg" alt="" width="56" height="56">
+    <b>بنك الحظ</b>
+    <div class="boot-spinner" aria-hidden="true"></div>
+    <div id="boot-text">جارٍ تحميل بيانات اللعبة…</div>
+  </div>
+</div>
+
+<!-- شاشة التوقف الآمن -->
+<div class="pause-overlay hidden" id="pause-overlay" role="alertdialog" aria-modal="true">
+  <div class="pause-card">
+    <h2>اللعبة متوقفة مؤقتاً</h2>
+    <p id="pause-reason">انقطع اتصال المضيف.</p>
+    <p class="muted">لن تُقبل أي إجراءات حتى يعود الاتصال أو يصبح هناك مضيف جديد، حتى لا تختلف حالة اللعبة بين اللاعبين.</p>
+    <div class="row center">
+      <button class="btn gold" id="pause-retry" type="button">إعادة المحاولة</button>
+      <button class="btn ghost" id="pause-menu" type="button">القائمة الرئيسية</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" crossorigin="anonymous"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

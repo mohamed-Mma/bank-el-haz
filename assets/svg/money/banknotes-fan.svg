@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130" width="160" height="129.60000000000002" role="img" aria-label="رزمة نقود">
+    <g transform="translate(80 78) rotate(-18) translate(-80 -22)"><rect x="4" y="4" width="152" height="36" rx="4" fill="#a9d6b8" stroke="#3c6b50" stroke-width="1.4"/>
+  <rect x="10" y="10" width="140" height="24" rx="2" fill="none" stroke="#3c6b50" stroke-width="0.9" opacity=".55"/>
+  <circle cx="80" cy="22" r="9" fill="#eef8f1" stroke="#3c6b50" stroke-width="0.9"/>
+  <text x="80" y="26" text-anchor="middle" font-size="9" font-weight="700" fill="#2f5b43">١٠٠</text></g>
+    <g transform="translate(80 74) rotate(-6) translate(-80 -22)"><rect x="4" y="4" width="152" height="36" rx="4" fill="#b9dfc6" stroke="#3c6b50" stroke-width="1.4"/>
+  <rect x="10" y="10" width="140" height="24" rx="2" fill="none" stroke="#3c6b50" stroke-width="0.9" opacity=".55"/>
+  <circle cx="80" cy="22" r="9" fill="#eef8f1" stroke="#3c6b50" stroke-width="0.9"/>
+  <text x="80" y="26" text-anchor="middle" font-size="9" font-weight="700" fill="#2f5b43">١٠٠</text></g>
+    <g transform="translate(80 70) rotate(6) translate(-80 -22)"><rect x="4" y="4" width="152" height="36" rx="4" fill="#c9e8d2" stroke="#3c6b50" stroke-width="1.4"/>
+  <rect x="10" y="10" width="140" height="24" rx="2" fill="none" stroke="#3c6b50" stroke-width="0.9" opacity=".55"/>
+  <circle cx="80" cy="22" r="9" fill="#eef8f1" stroke="#3c6b50" stroke-width="0.9"/>
+  <text x="80" y="26" text-anchor="middle" font-size="9" font-weight="700" fill="#2f5b43">١٠٠</text></g>
+    <g transform="translate(80 66) rotate(18) translate(-80 -22)"><rect x="4" y="4" width="152" height="36" rx="4" fill="#dcf2e3" stroke="#3c6b50" stroke-width="1.4"/>
+  <rect x="10" y="10" width="140" height="24" rx="2" fill="none" stroke="#3c6b50" stroke-width="0.9" opacity=".55"/>
+  <circle cx="80" cy="22" r="9" fill="#eef8f1" stroke="#3c6b50" stroke-width="0.9"/>
+  <text x="80" y="26" text-anchor="middle" font-size="9" font-weight="700" fill="#2f5b43">١٠٠</text></g></svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 190" width="420" height="189" role="img" aria-label="بنك الحظ">
+    <defs>
+      <linearGradient id="logoGold5" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff4b8"/><stop offset="45%" stop-color="#f6c945"/><stop offset="100%" stop-color="#d79b13"/>
+      </linearGradient>
+      <filter id="logoShadow6" x="-12%" y="-12%" width="124%" height="140%">
+        <feDropShadow dx="0" dy="5" stdDeviation="2.5" flood-color="#00102e" flood-opacity=".6"/>
+      </filter>
+    </defs>
+    <g filter="url(#logoShadow6)" font-family="'Cairo','Tajawal',system-ui,sans-serif" text-anchor="middle" direction="rtl">
+      <text x="210" y="92" font-size="76" font-weight="900" fill="url(#logoGold5)" stroke="#8f0f16" stroke-width="7" stroke-linejoin="round" paint-order="stroke">بنك الحظ</text>
+      <text x="210" y="150" font-size="42" font-weight="800" fill="#ffe9a3" stroke="#0b2450" stroke-width="5" stroke-linejoin="round" paint-order="stroke">بنك السعادة</text>
+    </g></svg>

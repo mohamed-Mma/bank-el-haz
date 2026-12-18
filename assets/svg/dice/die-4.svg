@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="نرد">
+    <defs><linearGradient id="dieGrad16" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6d7d7"/></linearGradient></defs>
+    <rect x="8" y="8" width="84" height="84" rx="16" fill="url(#dieGrad16)" stroke="#d84343" stroke-width="4"/>
+    <circle cx="30" cy="30" r="8" fill="#d84343"/><circle cx="70" cy="30" r="8" fill="#d84343"/><circle cx="30" cy="70" r="8" fill="#d84343"/><circle cx="70" cy="70" r="8" fill="#d84343"/></svg>

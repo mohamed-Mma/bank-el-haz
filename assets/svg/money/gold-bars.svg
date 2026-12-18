@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 70" width="110" height="70.4" role="img" aria-label="سبائك ذهب">
+    <defs><linearGradient id="goldBar12" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe89a"/><stop offset="1" stop-color="#c08b12"/></linearGradient></defs>
+    <ellipse cx="55" cy="62" rx="46" ry="7" fill="#000" opacity=".18"/>
+    <g stroke="#8a6408" stroke-width="1.2" fill="url(#goldBar12)">
+      <path d="M18 46l8-12h40l8 12z"/><rect x="18" y="46" width="56" height="10" rx="1"/>
+      <path d="M40 34l7-11h34l7 11z"/><rect x="40" y="34" width="48" height="10" rx="1"/>
+    </g>
+    <text x="46" y="54" font-size="8" fill="#7a5606" font-weight="700">999</text></svg>

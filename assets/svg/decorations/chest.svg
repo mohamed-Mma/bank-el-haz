@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 110" width="130" height="110.5" role="img" aria-label="صندوق كنز">
+    <defs>
+      <linearGradient id="chestGrad3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8823a"/><stop offset="1" stop-color="#8a4f1c"/></linearGradient>
+      <linearGradient id="chestGrad24" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#c9971a"/></linearGradient>
+    </defs>
+    <ellipse cx="65" cy="102" rx="52" ry="6" fill="#001a4d" opacity=".3"/>
+    <g fill="url(#chestGrad24)" stroke="#8a6408" stroke-width="1">
+      <circle cx="42" cy="44" r="7"/><circle cx="58" cy="38" r="6"/><circle cx="74" cy="42" r="7"/><circle cx="88" cy="38" r="5.5"/>
+      <circle cx="50" cy="52" r="6"/><circle cx="66" cy="50" r="6.5"/><circle cx="82" cy="52" r="6"/>
+    </g>
+    <path d="M20 56q45-26 90 0v8H20z" fill="url(#chestGrad3)" stroke="#5e3410" stroke-width="1.6"/>
+    <rect x="18" y="62" width="94" height="34" rx="4" fill="url(#chestGrad3)" stroke="#5e3410" stroke-width="1.6"/>
+    <rect x="18" y="62" width="94" height="8" fill="#a8642a" opacity=".8"/>
+    <rect x="56" y="60" width="18" height="22" rx="3" fill="#f3d67c" stroke="#8a6408" stroke-width="1.4"/>
+    <circle cx="65" cy="71" r="3" fill="#7a5606"/></svg>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 110" width="130" height="110.5" role="img" aria-label="رسمة الكرت"><rect width="130" height="110" rx="10" fill="#fffdf5"/><rect x="28" y="28" width="74" height="66" rx="6" fill="#fff" stroke="#2f6fd0" stroke-width="3"/>
+      <rect x="28" y="28" width="74" height="16" rx="6" fill="#2f6fd0"/>
+      <path d="M46 20v14M84 20v14" stroke="#2f6fd0" stroke-width="4" stroke-linecap="round"/>
+      <path d="M44 60h12M64 60h12M84 60h6M44 76h12M64 76h12" stroke="#2f6fd0" stroke-width="3" stroke-linecap="round"/></svg>

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "luck-01",
+    "title": "حظ سعيد",
+    "description": "ابتسم لك الحظ، اقبض من البنك.",
+    "art": "clover",
+    "effect": {
+      "type": "gain",
+      "value": 200
+    }
+  },
+  {
+    "id": "luck-02",
+    "title": "هدية من البنك",
+    "description": "هدية من البنك المركزي.",
+    "art": "gift",
+    "effect": {
+      "type": "gain",
+      "value": 100
+    }
+  },
+  {
+    "id": "luck-03",
+    "title": "استثمار ناجح",
+    "description": "نجح استثمارك، اقبض الأرباح.",
+    "art": "chart",
+    "effect": {
+      "type": "gain",
+      "value": 150
+    }
+  },
+  {
+    "id": "luck-04",
+    "title": "يومك مش حلو",
+    "description": "يوم سيئ، ادفع للبنك.",
+    "art": "cloud",
+    "effect": {
+      "type": "pay",
+      "value": 100
+    }
+  },
+  {
+    "id": "luck-05",
+    "title": "مكافأة مفاجئة",
+    "description": "مكافأة غير متوقعة، اقبض من البنك.",
+    "art": "star",
+    "effect": {
+      "type": "gain",
+      "value": 250
+    }
+  },
+  {
+    "id": "luck-06",
+    "title": "رحلة مجانية",
+    "description": "انتقل إلى أي دولة تختارها على اللوحة.",
+    "art": "plane",
+    "effect": {
+      "type": "moveToChoice",
+      "value": 0
+    }
+  },
+  {
+    "id": "luck-07",
+    "title": "فرصة ذهبية",
+    "description": "خصم 50% على عملية الشراء القادمة.",
+    "art": "tag",
+    "effect": {
+      "type": "discountNext",
+      "value": 50
+    }
+  },
+  {
+    "id": "luck-08",
+    "title": "هدية العائلة",
+    "description": "هدية من العائلة، اقبض مبلغاً صغيراً.",
+    "art": "heart",
+    "effect": {
+      "type": "gain",
+      "value": 50
+    }
+  },
+  {
+    "id": "luck-09",
+    "title": "خسارة استثمار",
+    "description": "خسر استثمارك، ادفع للبنك.",
+    "art": "chartDown",
+    "effect": {
+      "type": "pay",
+      "value": 150
+    }
+  },
+  {
+    "id": "luck-10",
+    "title": "حظ مضاعف",
+    "description": "ضاعف مكسبك القادم من البنك.",
+    "art": "double",
+    "effect": {
+      "type": "doubleNextGain",
+      "value": 2
+    }
+  },
+  {
+    "id": "luck-11",
+    "title": "هدية البنك",
+    "description": "هدية كبرى من البنك المركزي.",
+    "art": "banknote",
+    "effect": {
+      "type": "gain",
+      "value": 300
+    }
+  },
+  {
+    "id": "luck-12",
+    "title": "فاتورة مفاجئة",
+    "description": "فاتورة غير متوقعة، ادفع للبنك.",
+    "art": "bill",
+    "effect": {
+      "type": "pay",
+      "value": 75
+    }
+  },
+  {
+    "id": "luck-13",
+    "title": "فرصة جديدة",
+    "description": "حصلت على فرصة جديدة، العب مرة أخرى.",
+    "art": "refresh",
+    "effect": {
+      "type": "extraTurn",
+      "value": 1
+    }
+  },
+  {
+    "id": "luck-14",
+    "title": "مكافأة الحظ",
+    "description": "مكافأة صغيرة من البنك.",
+    "art": "coin",
+    "effect": {
+      "type": "gain",
+      "value": 125
+    }
+  },
+  {
+    "id": "luck-15",
+    "title": "الحظ الكبير",
+    "description": "حظك اليوم لا يُقاوَم، اقبض من البنك.",
+    "art": "chest",
+    "effect": {
+      "type": "gain",
+      "value": 350
+    }
+  },
+  {
+    "id": "luck-16",
+    "title": "تذكرة سفر",
+    "description": "تذكرة مجانية إلى نقطة البداية — اقبض راتبك عند المرور.",
+    "art": "plane",
+    "effect": {
+      "type": "moveTo",
+      "tile": 0
+    }
+  },
+  {
+    "id": "luck-17",
+    "title": "مضاعفة الثروة",
+    "description": "استثمار ناجح يضاعف رصيدك الحالي.",
+    "art": "double",
+    "effect": {
+      "type": "multiplyBalance",
+      "value": 2
+    }
+  },
+  {
+    "id": "luck-18",
+    "title": "يوم عادي",
+    "description": "لا شيء يحدث اليوم — كمل طريقك.",
+    "art": "calendar",
+    "effect": {
+      "type": "noEffect",
+      "value": 0
+    }
+  }
+]

@@ -1,0 +1,172 @@
+[
+  {
+    "id": "court-01",
+    "title": "حكم لصالحك",
+    "description": "قضت المحكمة لصالحك، اقبض التعويض من البنك.",
+    "art": "scales",
+    "effect": {
+      "type": "gain",
+      "value": 100
+    }
+  },
+  {
+    "id": "court-02",
+    "title": "غرامة مالية",
+    "description": "غرامة مالية مستحقة عليك، ادفع للبنك.",
+    "art": "fine",
+    "effect": {
+      "type": "pay",
+      "value": 100
+    }
+  },
+  {
+    "id": "court-03",
+    "title": "تعويض",
+    "description": "تعويض عن أضرار، اقبض من البنك.",
+    "art": "document",
+    "effect": {
+      "type": "gain",
+      "value": 150
+    }
+  },
+  {
+    "id": "court-04",
+    "title": "استدعاء للمحكمة",
+    "description": "استدعاء رسمي، تخطَّ دورك القادم.",
+    "art": "summons",
+    "effect": {
+      "type": "skipTurn",
+      "value": 1
+    }
+  },
+  {
+    "id": "court-05",
+    "title": "حكم بالبراءة",
+    "description": "حكمت المحكمة ببراءتك، اقبض تعويضاً بسيطاً.",
+    "art": "gavel",
+    "effect": {
+      "type": "gain",
+      "value": 50
+    }
+  },
+  {
+    "id": "court-06",
+    "title": "ضريبة قضائية",
+    "description": "رسوم قضائية، ادفع للبنك.",
+    "art": "stamp",
+    "effect": {
+      "type": "pay",
+      "value": 50
+    }
+  },
+  {
+    "id": "court-07",
+    "title": "قضية رابحة",
+    "description": "كسبت القضية، اقبض مبلغاً كبيراً.",
+    "art": "trophy",
+    "effect": {
+      "type": "gain",
+      "value": 200
+    }
+  },
+  {
+    "id": "court-08",
+    "title": "قضية خاسرة",
+    "description": "خسرت القضية، ادفع الغرامة.",
+    "art": "broken",
+    "effect": {
+      "type": "pay",
+      "value": 150
+    }
+  },
+  {
+    "id": "court-09",
+    "title": "تأجيل القضية",
+    "description": "تأجلت الجلسة، لا يحدث شيء.",
+    "art": "calendar",
+    "effect": {
+      "type": "nothing",
+      "value": 0
+    }
+  },
+  {
+    "id": "court-10",
+    "title": "حكم استثنائي",
+    "description": "حكم استثنائي لصالحك، اقبض من البنك.",
+    "art": "crown",
+    "effect": {
+      "type": "gain",
+      "value": 250
+    }
+  },
+  {
+    "id": "court-11",
+    "title": "مخالفة قانونية",
+    "description": "مخالفة مرورية، ادفع الغرامة.",
+    "art": "fine",
+    "effect": {
+      "type": "pay",
+      "value": 75
+    }
+  },
+  {
+    "id": "court-12",
+    "title": "تسوية ودية",
+    "description": "تسوية ودية مع الخصم، اقبض مبلغاً.",
+    "art": "handshake",
+    "effect": {
+      "type": "gain",
+      "value": 100
+    }
+  },
+  {
+    "id": "court-13",
+    "title": "مراجعة ممتلكات",
+    "description": "مراجعة ممتلكاتك، ادفع رسوم المراجعة.",
+    "art": "house",
+    "effect": {
+      "type": "pay",
+      "value": 50
+    }
+  },
+  {
+    "id": "court-14",
+    "title": "حكم لصالح البنك",
+    "description": "حكمت المحكمة لصالح البنك، ادفع له.",
+    "art": "bank",
+    "effect": {
+      "type": "pay",
+      "value": 200
+    }
+  },
+  {
+    "id": "court-15",
+    "title": "إغلاق القضية",
+    "description": "أُغلقت القضية بنجاح، العب دوراً إضافياً.",
+    "art": "gavel",
+    "effect": {
+      "type": "extraTurn",
+      "value": 1
+    }
+  },
+  {
+    "id": "court-16",
+    "title": "استئناف مقبول",
+    "description": "قبلت المحكمة استئنافك — عد إلى البداية واقبض راتبك.",
+    "art": "plane",
+    "effect": {
+      "type": "moveTo",
+      "tile": 0
+    }
+  },
+  {
+    "id": "court-17",
+    "title": "حجز مؤقت",
+    "description": "حجز مؤقت على نصف أموالك لحين انتهاء القضية.",
+    "art": "broken",
+    "effect": {
+      "type": "multiplyBalance",
+      "value": 0.5
+    }
+  }
+]

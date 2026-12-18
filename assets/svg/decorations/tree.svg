@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 110" width="60.50000000000001" height="110" role="img" aria-label="شجرة">
+    <rect x="26" y="66" width="8" height="40" rx="3" fill="#6b4a24"/>
+    <g fill="#2f9e58" stroke="#1e6b3a" stroke-width="1.2">
+      <ellipse cx="30" cy="46" rx="20" ry="26"/><ellipse cx="18" cy="62" rx="13" ry="16"/><ellipse cx="42" cy="62" rx="13" ry="16"/>
+    </g>
+    <g fill="#57c47c" opacity=".8"><circle cx="24" cy="38" r="5"/><circle cx="36" cy="50" r="4"/></g></svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="redBorderPattern" width="26" height="26" patternUnits="userSpaceOnUse">
+        <rect width="26" height="26" fill="#b3121b"/>
+        <path d="M13 3c3 3 3 7 0 10-3-3-3-7 0-10z" fill="#e8443f" opacity=".85"/>
+        <path d="M0 13c3 3 3 7 0 10-3-3-3-7 0-10z" fill="#8f0c14"/>
+        <path d="M26 13c3 3 3 7 0 10-3-3-3-7 0-10z" fill="#8f0c14"/>
+        <circle cx="13" cy="20" r="2.4" fill="#f6c945" opacity=".8"/>
+        <circle cx="6.5" cy="6.5" r="1.8" fill="#f6c945" opacity=".55"/>
+        <circle cx="19.5" cy="6.5" r="1.8" fill="#f6c945" opacity=".55"/>
+      </pattern>
+    </defs></svg>

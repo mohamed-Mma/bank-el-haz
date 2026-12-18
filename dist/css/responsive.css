@@ -1,0 +1,63 @@
+/* ============ التجاوب ============ */
+@media (max-width: 1180px) {
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-areas:
+      "board bank"
+      "side side";
+  }
+  .game-side { flex-direction: row; flex-wrap: wrap; }
+  .game-side > * { flex: 1 1 220px; }
+}
+
+@media (max-width: 900px) {
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "board"
+      "side"
+      "bank";
+  }
+  .game-side { flex-direction: column; }
+  .game-side > * { flex: 0 0 auto; }
+  .tile { font-size: clamp(4.6px, 1.5vw, 9px); }
+  .tile .price { display: none; }
+  .center-stats { width: 92%; grid-template-columns: repeat(3, 1fr); }
+  .topbar { gap: 8px; }
+  .topbar .brand-text span { display: none; }
+}
+
+@media (max-width: 620px) {
+  .turn-bar { padding: 7px 9px; gap: 7px; }
+  .dice-area .die-box { width: 34px; height: 34px; }
+  .dice-area .die-box svg { width: 26px; height: 26px; }
+  .center-title { width: 70%; }
+  .center-bank { width: 46%; }
+  .app-shell { padding: 8px 6px 26px; }
+  .tile { font-size: clamp(4.2px, 1.85vw, 8px); border-radius: 2px; }
+  .tile .flag { width: 82%; }
+  .tile .band { height: 11%; }
+  .tile .buildings svg { width: 5px; height: 5px; }
+  .tile .tokens svg { width: 8px; }
+  .center-title { width: 74%; }
+  .center-bank { width: 52%; }
+  .center-deco.notes, .center-deco.coins, .center-deco.gold { display: none; }
+  .center-stats { width: 96%; font-size: 7px; gap: 2px; }
+  .player-setup-row { grid-template-columns: 26px 1fr; }
+  .player-setup-row .color-pick { grid-column: 1 / -1; }
+  .modal { padding: 12px; }
+  .btn { padding: 9px 14px; font-size: 14px; }
+  .room-code-box .code { font-size: 38px; }
+  .results-table th, .results-table td { padding: 7px 6px; font-size: 12px; }
+}
+
+@media (max-width: 400px) {
+  .tile .name { font-size: .9em; }
+  .center-stats { display: none; }
+}
+
+/* الطباعة */
+@media print {
+  body { background: #fff; }
+  .topbar, .action-bar, .turn-bar, .btn { display: none !important; }
+}

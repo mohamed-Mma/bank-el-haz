@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" width="60" height="40" role="img" aria-label="flag">
+  <defs><clipPath id="c"><rect width="60" height="40" rx="2"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="60" height="13.33" fill="#fff"/><rect y="13.33" width="60" height="13.33" fill="#d21034"/><rect y="26.66" width="60" height="13.34" fill="#007a3d"/>
+    <rect width="15" height="40" fill="#d21034"/><path d="M6 8l4 8-4 2-4-2z" fill="#fff"/>
+  </g>
+  <rect width="60" height="40" rx="2" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1"/>
+</svg>

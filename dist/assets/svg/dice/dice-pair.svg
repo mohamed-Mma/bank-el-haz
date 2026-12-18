@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" width="120" height="99.6" role="img" aria-label="زوج نرد">
+    <g transform="translate(2 12) rotate(-10 30 30)"><rect x="8" y="8" width="84" height="84" rx="16" fill="#fdfbfb" stroke="#d84343" stroke-width="5"/>
+    <circle cx="28" cy="28" r="8" fill="#d84343"/><circle cx="50" cy="50" r="8" fill="#d84343"/><circle cx="72" cy="72" r="8" fill="#d84343"/></g>
+    <g transform="translate(56 22) rotate(12 30 30)"><rect x="8" y="8" width="84" height="84" rx="16" fill="#fdfbfb" stroke="#2f6fd0" stroke-width="5"/>
+    <circle cx="28" cy="28" r="8" fill="#2f6fd0"/><circle cx="72" cy="28" r="8" fill="#2f6fd0"/><circle cx="50" cy="50" r="8" fill="#2f6fd0"/><circle cx="28" cy="72" r="8" fill="#2f6fd0"/><circle cx="72" cy="72" r="8" fill="#2f6fd0"/></g></svg>
