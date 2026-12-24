@@ -74,8 +74,18 @@
 .stat-box span { font-size: 12px; color: var(--muted); }
 
 /* النتائج */
-.results-summary { margin-bottom: 12px; }
-.results-summary .rs-line { display: flex; justify-content: space-between; padding: 4px 2px; border-bottom: 1px dashed rgba(255,255,255,.2); font-size: 13px; }
+/* ملخص النتائج: بطاقة فاتحة مثل جدول النتائج، وكان نصه داكناً على خلفية داكنة */
+.results-summary {
+  margin-bottom: 12px;
+  background: var(--panel);
+  border: 2px solid #e0d3b4;
+  border-radius: 12px;
+  padding: 8px 14px;
+  box-shadow: var(--shadow);
+}
+.results-summary .rs-line { display: flex; justify-content: space-between; gap: 10px; padding: 5px 2px; border-bottom: 1px dashed #e2d5b6; font-size: 13px; color: var(--ink); }
+.results-summary .rs-line:last-child { border-bottom: 0; }
+.results-summary .rs-line b { color: var(--navy); }
 
 /* تفاصيل القواعد */
 .rules-details { margin-top: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 8px 10px; }
@@ -155,3 +165,71 @@ body.reduced-motion * { animation-duration: .001ms !important; transition-durati
 }
 .modal .btn.ghost:hover, .pause-card .btn.ghost:hover { background: #eef4ff; }
 .modal .btn.ghost:disabled { color: #8a7c63; }
+
+/* ---------------------------- إضافات الدفعة الأخيرة ---------------------------- */
+
+/* فاصل «أو» بين إنشاء غرفة والانضمام إليها */
+.panel-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.panel-divider::before, .panel-divider::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  background: #e2d5b6;
+}
+
+/* شبكة كروت الدول في نافذة المجموعة */
+.country-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+.country-grid .play-card { width: 100%; margin: 0; animation: none; padding: 10px 8px; }
+.country-grid .play-card .cc-flag img { width: 46px; height: auto; }
+.country-grid .play-card .pc-title { font-size: 16px; }
+.country-grid .play-card .pc-desc { font-size: 11px; }
+.country-grid .play-card .pc-row { font-size: 11px; }
+
+/* صفوف معاملات البنك: المبلغ يبقى داخل البطاقة مهما طال اسم اللاعب */
+.tx-row > span:nth-child(2) {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tx-row .kind { flex: 0 0 auto; }
+.tx-row .amt { flex: 0 0 auto; }
+
+/* أزرار شفافة على الأسطح الفاتحة (شريط الدور، لوحات الإعداد، النتائج):
+   النص الأبيض على خلفية فاتحة كان يجعل «تخطي الشراء» و«رجوع» غير مرئيين */
+.turn-bar .btn.ghost,
+.panel .btn.ghost,
+.results-wrap .btn.ghost {
+  --btn-bg: #ffffff;
+  --btn-fg: var(--navy);
+  border-color: rgba(18, 58, 128, .35);
+  box-shadow: none;
+}
+.turn-bar .btn.ghost:hover,
+.panel .btn.ghost:hover,
+.results-wrap .btn.ghost:hover { background: #eef4ff; }
+.turn-bar .btn.ghost:disabled,
+.panel .btn.ghost:disabled,
+.results-wrap .btn.ghost:disabled { color: #8a7c63; }
+
+/* حقل اسم اللاعب في الإعداد: يبدو قابلاً للكتابة بدل أن يبدو نصاً ثابتاً */
+.player-setup-row input {
+  border-bottom: 2px dashed #d8c49a !important;
+  border-radius: 6px;
+  transition: background .15s ease, border-color .15s ease;
+}
+.player-setup-row input:hover { background: #fdf7e6; }
+.player-setup-row input:focus { border-bottom-color: var(--blue-soft) !important; background: #fff; }

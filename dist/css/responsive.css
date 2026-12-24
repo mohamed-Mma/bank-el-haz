@@ -51,6 +51,18 @@
   .results-table th, .results-table td { padding: 7px 6px; font-size: 12px; }
 }
 
+@media (max-width: 700px) {
+  /* اللوحة أفقياً قابلة للسحب بدل تصغير الخانات حتى تصير أسماء الدول غير مقروءة */
+  .board-wrap { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+  .board { min-width: 620px; }
+  .tile { font-size: 9px; }
+  .tile .price { display: block; }
+  .tile .flag { width: 62%; }
+  .tile .name { -webkit-line-clamp: 1; }
+  .tile .tokens svg { width: 11px; }
+  .tile .buildings svg { width: 6px; height: 6px; }
+}
+
 @media (max-width: 400px) {
   .tile .name { font-size: .9em; }
   .center-stats { display: none; }

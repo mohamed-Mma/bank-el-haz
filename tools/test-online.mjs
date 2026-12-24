@@ -15,7 +15,7 @@ function emit(line) { results.push(line); fs.appendFileSync(LOG, line + '\n'); c
 const ok = (n, c, e) => emit((c ? 'PASS  ' : 'FAIL  ') + n + (c || e == null ? '' : '  -> ' + e));
 const skip = (n, why) => emit('SKIP  ' + n + '  -> ' + why);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const codeReady = '/^[A-Z0-9]{4}$/.test(document.getElementById("lobby-code").textContent.trim())';
+const codeReady = '/^[A-Z0-9]{6}$/.test(document.getElementById("lobby-code").textContent.trim())';
 
 const host = await cdp.newPage('about:blank', { width: 1400, height: 950, contextId: await cdp.newContext() });
 const guest = await cdp.newPage('about:blank', { width: 1400, height: 950, contextId: await cdp.newContext() });
@@ -50,7 +50,7 @@ try {
   await host.click('#create-go');
   const created = await host.waitFor(codeReady, { timeout: 30000 });
   const code = (await host.text('#lobby-code')).trim();
-  ok('host creates a room with a 4-character code', created && /^[A-Z0-9]{4}$/.test(code), 'code=' + code);
+  ok('host creates a room with a 6-character code', created && /^[A-Z0-9]{6}$/.test(code), 'code=' + code);
   if (!created) throw new Error('room not created: ' + (await host.text('#create-status')));
 
   await guest.click('#btn-new-game');

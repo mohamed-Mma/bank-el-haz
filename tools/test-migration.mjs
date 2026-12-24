@@ -24,7 +24,7 @@ async function openGame(cdp, hostName, guestName) {
   await host.waitFor('document.querySelector("#screen-create").classList.contains("active")');
   await host.eval(`(() => { const el = document.getElementById('create-name'); el.value=${JSON.stringify(hostName)}; el.dispatchEvent(new Event('input',{bubbles:true})); })()`);
   await host.click('#create-go');
-  const created = await host.waitFor('/^[A-Z0-9]{4}$/.test(document.getElementById("lobby-code").textContent.trim())', { timeout: 30000 });
+  const created = await host.waitFor('/^[A-Z0-9]{6}$/.test(document.getElementById("lobby-code").textContent.trim())', { timeout: 30000 });
   if (!created) throw new Error('room not created');
   const code = (await host.text('#lobby-code')).trim();
   await guest.click('#btn-new-game'); await guest.click('#mode-online');

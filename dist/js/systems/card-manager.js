@@ -192,6 +192,7 @@ export function drawCountryCard(state, propId, player, events) {
   }
   const card = (state.defs.countryCards || []).find((c) => c.id === cardId);
   if (!card) return null;
+  const def = state.defs.properties[propId];
   const history = ensureCardHistory(state);
   history.draws.push({
     id: 'D' + (history.draws.length + 1) + '-c',
@@ -203,5 +204,10 @@ export function drawCountryCard(state, propId, player, events) {
   });
   if (history.draws.length > 400) history.draws.splice(0, 100);
   events.push({ type: 'country-card', card, playerId: player.id, propertyId: propId });
+  state.log.push({
+    turn: state.turnNumber,
+    text: `${player.name} سحب كرت دولة ${def ? def.ar : propId}`,
+    kind: 'card'
+  });
   return card;
 }

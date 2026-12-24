@@ -20,7 +20,7 @@ try {
   await host.click('#btn-new-game'); await host.click('#mode-online');
   await host.waitFor('document.querySelector("#screen-create").classList.contains("active")');
   await host.click('#create-go');
-  const created = await host.waitFor('/^[A-Z0-9]{4}$/.test(document.getElementById("lobby-code").textContent.trim())', { timeout: 25000 });
+  const created = await host.waitFor('/^[A-Z0-9]{6}$/.test(document.getElementById("lobby-code").textContent.trim())', { timeout: 25000 });
   const code = (await host.text('#lobby-code')).trim();
   ok('room created for the pause test', created, code);
 

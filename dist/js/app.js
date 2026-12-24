@@ -10,6 +10,7 @@ import { openModal, closeModal, closeAllModals, toast } from './ui/modal.js';
 import { propertyCardHtml, ownedListHtml, groupLegendHtml } from './ui/property-card.js';
 import { showCourtCard } from './ui/court-card.js';
 import { showLuckCard } from './ui/luck-card.js';
+import { countryCardHtml } from './ui/country-card.js';
 import * as svg from './ui/svg.js';
 import { createGame, applyAction, resultsOf } from './engine/game-engine.js';
 import {
@@ -888,7 +889,7 @@ async function joinRoom() {
   const color = App.joinColor || 'blue';
   const status = document.getElementById('join-status');
   if (!isValidRoomCode(code)) {
-    status.innerHTML = '<div class="status-banner err">رمز الغرفة يجب أن يكون ٤ حروف أو أرقام.</div>';
+    status.innerHTML = `<div class="status-banner err">رمز الغرفة يجب أن يكون ${APP.roomCodeLength} حروف أو أرقام.</div>`;
     return;
   }
   status.innerHTML = '<div class="status-banner info">جارٍ الاتصال بالغرفة…</div>';
@@ -1379,12 +1380,15 @@ function openDeckInfo(deck) {
   const title = deck === 'court' ? 'كروت المحكمة' : deck === 'luck' ? 'كروت حظك' : 'كروت الدول';
   const remaining = state.decks[deck] ? state.decks[deck].draw.length : 0;
   const draws = ((state.cardHistory && state.cardHistory.draws) || []).filter((d) => d.deck === deck).slice(-10).reverse();
+  const list = deck === 'country'
+    ? `<div class="country-grid">${cards.map((c) => countryCardHtml(state, c)).join('')}</div>`
+    : `<div class="owned-list">${cards.map((c) => `<div class="owned-item"><span class="oi-name">${escapeHtml(c.title)}</span>
+      <span class="oi-meta">${escapeHtml(c.description || '')}</span></div>`).join('')}</div>`;
   openModal({
     title,
     wide: true,
-    body: `<p class="muted">${remaining} كرت متبقٍ في السحب · ${draws.length} سحب حديث</p>
-      <div class="owned-list">${cards.map((c) => `<div class="owned-item"><span class="oi-name">${escapeHtml(c.title)}</span>
-      <span class="oi-meta">${escapeHtml(c.description || '')}</span></div>`).join('')}</div>
+    body: `<p class="muted">${remaining} كرت متبقٍ في السحب · ${draws.length} سحب حديث${deck === 'country' ? ' · كرت لكل دولة يُسحب عند الوقوف عليها' : ''}</p>
+      ${list}
       ${draws.length ? `<h3>آخر السحوبات</h3>${draws.map((d) => `<div class="debt-line"><span>دور ${d.turn}</span><span>${escapeHtml(playerName(d.playerId))}</span></div>`).join('')}` : ''}`
   });
 }
@@ -1455,6 +1459,12 @@ function wireEvents() {
 
   document.getElementById('create-back').addEventListener('click', () => showScreen('mode'));
   document.getElementById('create-go').addEventListener('click', createRoom);
+  document.getElementById('create-join').addEventListener('click', () => {
+    document.getElementById('join-code').value = '';
+    document.getElementById('join-name').value = Settings.all().playerName || '';
+    renderColorPicker('join-colors', 'join');
+    showScreen('join');
+  });
   document.getElementById('join-back').addEventListener('click', () => showScreen('mode'));
   document.getElementById('join-go').addEventListener('click', joinRoom);
   document.getElementById('join-code').addEventListener('input', (e) => {
@@ -1532,11 +1542,17 @@ function wireEvents() {
     initSetup();
   });
 
-  // استئناف غرفة من الرابط #room=CODE
-  const hash = location.hash.match(/room=([A-Z0-9]{4})/i);
-  if (hash) {
-    document.getElementById('join-code').value = hash[1].toUpperCase();
-  }
+}
+
+// رابط غرفة من الخارج #room=CODE يفتح شاشة الانضمام مباشرة (يُنفَّذ بعد الإقلاع)
+function applyRoomDeepLink() {
+  const hash = location.hash.match(/room=([A-Z0-9]{4,8})/i);
+  if (!hash) return false;
+  document.getElementById('join-code').value = normalizeRoomCode(hash[1]);
+  document.getElementById('join-name').value = Settings.all().playerName || '';
+  renderColorPicker('join-colors', 'join');
+  showScreen('join');
+  return true;
 }
 
 function renderColorPicker(containerId, target) {
@@ -1571,6 +1587,7 @@ async function boot() {
   document.getElementById('lobby-start').disabled = true;
   document.getElementById('lobby-host-tools').classList.add('hidden');
   showScreen('menu');
+  applyRoomDeepLink();
   document.addEventListener('pointerdown', () => Sound.unlock(), { once: true });
   overlay.classList.add('hidden');
 }

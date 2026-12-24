@@ -355,6 +355,118 @@ section('ترحيل المضيف');
   eq('no eligible player means no host', electHost([{ id: 'host', joinOrder: 0, connected: true }], 'host'), null);
 }
 
+
+section('إفلاس اللاعب الحالي لا يُعلّق اللعبة');
+{
+  // ثلاث لاعبين: p2 مفلس ومعه الدور، واللعبة يجب أن تنتقل تلقائياً للاعب التالي
+  const g = newGame(3);
+  g.props.dz.owner = 'p1';
+  g.props.dz.hotel = true;
+  g.players[0].props.push('dz');
+  g.players[1].balance = 0;
+  g.players[1].eliminated = true;
+  g.currentIndex = 1;
+  g.phase = 'end';
+  const res = applyAction(g, 'p2', { type: 'endTurn' });
+  ok('action from an eliminated current player is not a deadlock', res.ok, res.error);
+  const next = res.ok ? res.state : g;
+  ok('turn moves to a living player', !next.players[next.currentIndex].eliminated, 'current=' + next.currentIndex);
+  ok('phase is playable after the skip', next.phase === 'roll' || next.phase === 'ended', next.phase);
+  const alive = next.players[next.currentIndex];
+  const roll = applyAction(next, alive.id, { type: 'roll' });
+  ok('the next living player can act', roll.ok, roll.error);
+}
+
+section('كرت الانتقال لخانة ينفّذ أثر الخانة');
+{
+  // كرت محكمة ينقل إلى خانة 1 (الجزائر): بعد الانتقال يجب أن تُفتح الفرصة للشراء
+  const moveCard = { id: 'test-move', title: 'انتقال', deck: 'court', effect: { type: 'moveTo', tile: 1 } };
+  const players = [
+    { id: 'p1', name: 'لاعب 1', color: 'red', joinOrder: 0 },
+    { id: 'p2', name: 'لاعب 2', color: 'blue', joinOrder: 1 }
+  ];
+  let landed = null;
+  for (let seed = 1; seed <= 3000 && !landed; seed++) {
+    const g = createGame(defs, { players, rules: {}, seed });
+    g.defs.courtCards = [...g.defs.courtCards, moveCard];
+    g.decks.court.draw.unshift('test-move');
+    const r = applyAction(g, 'p1', { type: 'roll' });
+    if (r.ok && r.state.dice.total === 9) landed = r.state;
+  }
+  ok('found a seed that lands on the court tile', !!landed);
+  if (landed) {
+    eq('the moveTo card moved the player to the destination tile', landed.players[0].position, 1);
+    ok('the destination tile was resolved (purchase offered)', landed.phase === 'buy' && landed.pending && landed.pending.propertyId === 'dz', landed.phase + '/' + JSON.stringify(landed.pending));
+  }
+}
+
+section('المال لا يُنشأ ولا يُفنى عند بيع مبنى');
+{
+  const g = newGame(2);
+  const p = g.players[0];
+  g.props.dz.owner = p.id;
+  g.props.dz.houses = 2;
+  p.props.push('dz');
+  const { sellOne } = await import('../js/systems/economy.js');
+  const beforeMoney = g.players.reduce((s, x) => s + x.balance, 0) + (g.bank.unlimited ? 0 : g.bank.treasury);
+  const events = [];
+  sellOne(g, 'dz', p, events);
+  const afterMoney = g.players.reduce((s, x) => s + x.balance, 0) + (g.bank.unlimited ? 0 : g.bank.treasury);
+  eq('money is conserved when selling a building', afterMoney, beforeMoney);
+  ok('bank treasury never goes negative', g.bank.unlimited || g.bank.treasury >= 0, String(g.bank.treasury));
+  const tx = g.bank.transactions.filter((t) => t.type === 'sell-building');
+  eq('one ledger row per sold building', tx.length, 1);
+}
+
+section('الإفلاس لا يضاعف الإيجار في الدفتر');
+{
+  const g = newGame(2);
+  g.props.dz.owner = 'p1';
+  g.props.dz.hotel = true;
+  g.players[0].props.push('dz');
+  g.players[1].balance = 50;
+  g.players[1].position = 0;
+  g.currentIndex = 1;
+  g.phase = 'roll';
+  const { pay } = await import('../js/systems/economy.js');
+  const events = [];
+  pay(g, 'p2', 'p1', 500, 'rent', 'إيجار', events);
+  const rentRows = g.bank.transactions.filter((t) => t.type === 'rent');
+  eq('one rent row on bankruptcy', rentRows.length, 1);
+  eq('bankrupt player paid what they had', rentRows[0].amount, 50);
+  ok('bankrupt player is out of the game', g.players[1].eliminated);
+}
+
+
+section('المضيف لا يثق بقيم العميل');
+{
+  const { sanitizeAction } = await import('../js/multiplayer/host.js');
+  const clean = sanitizeAction({ type: 'requestLoan', amount: '300', evil: 'x', __proto__: { hacked: true } });
+  eq('known fields survive sanitising', clean.type, 'requestLoan');
+  eq('numeric strings become numbers', clean.amount, 300);
+  ok('unknown fields are dropped', !('evil' in clean));
+  ok('a non-action is rejected', sanitizeAction({ type: 'nope' }) === null);
+  ok('a non-object is rejected', sanitizeAction('roll') === null);
+  const trade = sanitizeAction({ type: 'proposeTrade', toId: 'p2', offer: { properties: ['eg', 5, null], cash: '250' }, request: { properties: [], cash: 0 } });
+  eq('trade cash is a number', trade.offer.cash, 250);
+  eq('non-string property ids are dropped from a trade', trade.offer.properties.join(','), 'eg');
+  const tampered = sanitizeAction({ type: 'requestLoan', amount: 'abc' });
+  ok('a non-numeric amount is rejected', tampered === null);
+  // إجراء بقيمة ربح ملفّقة: المحرك يتجاهل أي مبلغ من العميل ويحسب الإيجار بنفسه
+  const g = newGame(2);
+  g.props.eg.owner = 'p1';
+  g.players[0].props.push('eg');
+  g.players[1].position = 0;
+  g.players[1].balance = 1000;
+  const before = g.players[1].balance;
+  const res = applyAction(g, 'p2', { type: 'roll', amount: -9999, rent: 0, damage: 0 });
+  if (res.ok) {
+    ok('client-supplied amounts never move money', res.state.players[1].balance <= before, String(res.state.players[1].balance));
+  } else {
+    ok('client-supplied amounts never move money', true);
+  }
+}
+
 console.log(results.join('\n'));
 console.log(`\n${pass} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

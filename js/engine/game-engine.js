@@ -142,9 +142,21 @@ export function applyAction(state0, playerId, action) {
   const shapeError = validateActionShape(action);
   if (shapeError) return fail(shapeError);
 
+  // قد يكون اللاعب الحالي خرج من اللعبة (إفلاس بإيجار أو بكرت): لا نُعلّق اللعبة
+  // على لاعب خارج اللعبة، بل ننتقل إلى اللاعب التالي قبل تنفيذ أي إجراء.
+  const skippedEliminated = passEliminatedTurn(state, events);
+
   const player = currentPlayer(state);
   if (!player) return fail('لا يوجد لاعب حالي');
   const isResponse = RESPONSE_ACTIONS.includes(action.type);
+
+  // من أرسل الإجراء هو اللاعب الذي خرج من اللعبة: التخطي نفسه هو النتيجة،
+  // فيستلم اللاعب الخروج من دوره بدل خطأ «ليس دورك» الذي يُعلّق الواجهة.
+  if (skippedEliminated && !isResponse && playerId && playerId !== player.id) {
+    state.snapshotVersion = (state.snapshotVersion || 0) + 1;
+    state.lastEvents = events;
+    return { ok: true, state, events, skippedEliminated: true };
+  }
 
   if (!isResponse) {
     if (action.playerId && action.playerId !== player.id) return fail('ليس دورك');
@@ -315,10 +327,32 @@ export function applyAction(state0, playerId, action) {
   }
 
   if (result && result.ok) {
+    // إن خرج اللاعب الحالي من اللعبة أثناء إجراءه، يُنتقل الدور فوراً للاعب التالي
+    passEliminatedTurn(state, events);
     state.snapshotVersion = (state.snapshotVersion || 0) + 1;
     state.lastEvents = events;
   }
   return result;
+}
+
+// تخطّي أي لاعب حالٍ خارج اللعبة، مع تصفير أعلام دوره حتى لا تتكرر نفس الأدوار
+function passEliminatedTurn(state, events) {
+  let guard = 0;
+  let skipped = false;
+  while (state.phase !== 'ended' && guard < 8) {
+    const cur = currentPlayer(state);
+    if (!cur || !cur.eliminated) break;
+    guard += 1;
+    skipped = true;
+    cur.doublesStreak = 0;
+    cur.extraTurn = false;
+    cur.skipTurns = 0;
+    state.pendingExtraRoll = false;
+    state.pending = null;
+    recordEvent(state, 'turn', `${cur.name} خارج اللعبة — تخطّي دوره`);
+    advanceTurn(state, events);
+  }
+  return skipped;
 }
 
 function normalRoll(state, player, events) {
@@ -377,10 +411,10 @@ function rollInJail(state, player, events) {
   return { ok: true, state, events };
 }
 
-function resolveTile(state, player, events) {
+function resolveTile(state, player, events, depth = 0) {
   const tile = state.defs.layout[player.position];
   state.pending = null;
-  if (!tile) {
+  if (!tile || depth > 3) {
     state.phase = 'end';
     return;
   }
@@ -425,6 +459,12 @@ function resolveTile(state, player, events) {
         return;
       }
       const result = applyCardEffect(state, card, player, events);
+      if (result.type === 'moveTo') {
+        // كرت «انتقل إلى خانة» ينفّذ أثر الخانة الجديدة أيضاً (إيجار، شراء، كرت)
+        resolveTile(state, player, events, depth + 1);
+        checkWinner(state, events);
+        return;
+      }
       if (result.type !== 'moveToChoice') state.phase = 'end';
       checkWinner(state, events);
       return;

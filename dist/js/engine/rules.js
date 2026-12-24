@@ -86,9 +86,11 @@ export function mergeRules(partial) {
   return r;
 }
 
-export function rentFactorFor(prop) {
-  if (prop.hotel) return prop.rules.rentFactors.hotel;
-  return prop.rules.rentFactors[String(prop.houses)] ?? 1;
+export function rentFactorFor(state, propId) {
+  const prop = state.props[propId];
+  if (!prop) return 1;
+  if (prop.hotel) return state.rules.rentFactors.hotel;
+  return state.rules.rentFactors[String(prop.houses)] ?? 1;
 }
 
 export function computeRent(state, propId) {
@@ -99,7 +101,7 @@ export function computeRent(state, propId) {
   const def = state.defs.properties[propId];
   const owner = state.players.find((pl) => pl.id === p.owner);
   let rent = def.baseRent * (def.rentMultiplier || 1);
-  const factor = p.hotel ? state.rules.rentFactors.hotel : state.rules.rentFactors[String(p.houses)] ?? 1;
+  const factor = rentFactorFor(state, propId);
   rent = rent * factor;
   if (p.houses === 0 && !p.hotel && owner && ownsFullGroup(state, owner.id, def.group)) {
     rent = rent * state.rules.fullSetRentMultiplier;

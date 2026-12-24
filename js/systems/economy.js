@@ -75,12 +75,17 @@ export function pay(state, fromId, toId, amount, type, description, events) {
       from.balance = 0;
       if (to) to.balance += available;
       else state.bank.treasury += available;
-      if (to) {
-        logTransaction(state, { from: from.id, to: to.id, amount: available, type: 'settlement', description: 'تسوية إفلاس' });
-      } else {
-        state.bank.collected += available;
-      }
-      logTransaction(state, { from: from.id, to: toId, amount: available, type: type + ':bankrupt', description: 'إفلاس: ' + description });
+      if (!to) state.bank.collected += available;
+      // سطر واحد فقط في الدفتر: المبلغ المدفوع فعلياً من المدفوع المستحق،
+      // بلا سطر تسوية ثانٍ يضاعف الإيجارات والضرائب في التقارير.
+      logTransaction(state, {
+        from: from.id,
+        to: toId,
+        amount: available,
+        type,
+        description: 'إفلاس: ' + description + ' (دُفع المتاح فقط)',
+        meta: { bankrupt: true, due: amount }
+      });
       events.push({ type: 'bankrupt', playerId: from.id, creditorId: to ? to.id : 'bank', paid: available });
       bankruptPlayer(state, from, to ? to.id : 'bank', events);
       return { ok: true, paid: available, bankrupt: true };
@@ -151,16 +156,9 @@ export function sellOne(state, propId, player, events) {
   } else {
     return 0;
   }
-  player.balance += value;
-  state.bank.treasury -= value;
-  state.bank.distributed += value;
-  logTransaction(state, {
-    from: 'bank',
-    to: player.id,
-    amount: value,
-    type: 'sell-building',
-    description: 'بيع مبنى في ' + def.ar
-  });
+  // البيع يمرّ من دالة الدفع الوحيدة حتى يبقى المال محفوظاً في الدفتر ولا تصير الخزينة سالبة
+  const res = pay(state, 'bank', player.id, value, 'sell-building', 'بيع مبنى في ' + def.ar, events);
+  if (!res.ok) return 0;
   events.push({ type: 'sell-building', playerId: player.id, propertyId: propId, amount: value });
   return value;
 }

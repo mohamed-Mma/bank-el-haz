@@ -2,9 +2,11 @@
 export const APP = {
   name: 'بنك الحظ',
   nameEn: 'Bank El Haz',
-  version: '2.0.0',
+  version: '2.2.0',
   peerPrefix: 'cubefire-',        // بادئة معرّف PeerJS كما في المواصفات
-  roomCodeLength: 4,
+  // رمز الغرفة ٦ خانات: أربع خانات تعطي ٣٢^٤ ≈ ١٠٤٨ ألف احتمال فقط،
+  // فيصطدم رمز غرفة برمز غرفة أخرى على خادم الإشارات العام. ٣٢^٦ ≈ ١٫٠٧ مليار.
+  roomCodeLength: 6,
   maxPlayers: 4,
   minPlayers: 2,
   storageKey: 'bank-el-haz-v1',

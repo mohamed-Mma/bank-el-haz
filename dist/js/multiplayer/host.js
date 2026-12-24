@@ -290,8 +290,8 @@ export class HostSession {
       return;
     }
     const payload = msg.payload || {};
-    const action = payload.action;
-    if (!action || typeof action !== 'object' || typeof action.type !== 'string') {
+    const action = sanitizeAction(payload.action);
+    if (!action) {
       this.sendTo(playerId, MSG.ERROR, { reason: 'إجراء غير صالح' });
       return;
     }
@@ -526,3 +526,34 @@ export class HostSession {
 }
 
 export { buildMigrationSnapshot };
+
+// المضيف لا يثق بأي قيمة يرسلها العميل: نأخذ من الإجراء الحقول المعروفة فقط،
+// ونحوّل الأرقام إلى أرقام حقيقية. الإيجارات والأضرار يحسبها المضيف بنفسه في المحرك،
+// فحتى لو أرسل العميل مبلغاً ملفّقاً فلن يصل إلى الحالة الرسمية.
+const ACTION_FIELDS = ['type', 'propertyId', 'toId', 'tradeId', 'loanId', 'playerId', 'targetId', 'tile', 'amount', 'offer', 'request'];
+
+export function sanitizeAction(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  if (typeof raw.type !== 'string' || !ACTION_TYPES.includes(raw.type)) return null;
+  const clean = { type: raw.type };
+  for (const field of ACTION_FIELDS) {
+    if (field === 'type' || raw[field] == null) continue;
+    const value = raw[field];
+    if (field === 'amount' || field === 'tile') {
+      const num = Number(value);
+      if (!Number.isFinite(num)) return null;
+      clean[field] = num;
+    } else if (field === 'offer' || field === 'request') {
+      if (typeof value !== 'object' || Array.isArray(value)) return null;
+      clean[field] = {
+        properties: Array.isArray(value.properties) ? value.properties.filter((id) => typeof id === 'string').slice(0, 40) : [],
+        cash: Number.isFinite(Number(value.cash)) ? Number(value.cash) : 0
+      };
+    } else if (typeof value === 'string') {
+      clean[field] = value.slice(0, 64);
+    } else {
+      return null;
+    }
+  }
+  return clean;
+}

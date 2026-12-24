@@ -63,7 +63,7 @@
       </div>
       <div class="feature-card">
         <b>لعب أونلاين</b>
-        <span>غرفة برمز من ٤ حروف، المضيف هو المتحكم الرسمي، مع إعادة اتصال تلقائية وترحيل مضيف.</span>
+        <span>غرفة برمز من ٦ حروف، المضيف هو المتحكم الرسمي، مع إعادة اتصال تلقائية وترحيل مضيف.</span>
       </div>
       <div class="feature-card">
         <b>بنك مركزي متقدم</b>
@@ -184,6 +184,8 @@
         <button class="btn ghost" id="create-back" type="button">رجوع</button>
         <button class="btn gold lg" id="create-go" type="button">إنشاء الغرفة</button>
       </div>
+      <div class="panel-divider"><span>أو</span></div>
+      <button class="btn ghost block" id="create-join" type="button">عندك رمز غرفة؟ انضم لغرفة صاحبك</button>
       <div id="create-status" style="margin-top:12px"></div>
       <details class="rules-details" style="margin-top:14px">
         <summary>تشخيص الاتصال وخوادم ICE</summary>
@@ -196,10 +198,10 @@
   <section class="screen" id="screen-join">
     <div class="panel" style="max-width:620px;margin:0 auto">
       <h2>الانضمام إلى غرفة</h2>
-      <p class="muted">أدخل رمز الغرفة المكوّن من ٤ حروف/أرقام.</p>
+      <p class="muted">أدخل رمز الغرفة المكوّن من ٦ حروف/أرقام.</p>
       <div class="field">
         <label for="join-code">رمز الغرفة</label>
-        <input id="join-code" class="code-input" maxlength="4" autocomplete="off" spellcheck="false" placeholder="A3K9">
+        <input id="join-code" class="code-input" maxlength="6" autocomplete="off" spellcheck="false" placeholder="A3K9QM">
       </div>
       <div class="field">
         <label for="join-name">اسمك</label>
