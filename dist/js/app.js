@@ -1,3 +1,4 @@
+import { initChat, addChatMessage, showChat, resetChat } from './ui/chat.js';
 // ============ بنك الحظ — وحدة التحكم الرئيسية ============
 import { APP, PLAYER_COLORS } from './config.js';
 import { Settings, HistoryStore } from './services/storage/local-storage.js';
@@ -250,6 +251,7 @@ function renderAll() {
   renderLog();
   renderTurnBar();
   renderTradeBanner();
+  showChat(App.mode === 'online');
   const cur = state.players[state.currentIndex];
   document.getElementById('chip-turn').textContent = `دور ${cur.name} · ${state.turnNumber}`;
   document.getElementById('deck-court-count').textContent = ` (${state.decks.court.draw.length})`;
@@ -405,7 +407,7 @@ function dispatch(action) {
       return;
     }
     if (App.role === 'client') {
-      const isResponse = ['acceptTrade', 'rejectTrade', 'cancelTrade'].includes(action.type);
+      const isResponse = ['proposeTrade', 'acceptTrade', 'rejectTrade', 'cancelTrade'].includes(action.type);
       if (!isResponse && App.myPlayerId !== current.id) { toast('ليس دورك الآن', 'err'); return; }
       App.client.sendAction(action);
       return;
@@ -417,6 +419,32 @@ function dispatch(action) {
   playEvents(res.events);
   renderAll();
   syncPhaseUI();
+  if (action.type === 'proposeTrade' && res.trade) askLocalTrade(res.trade);
+}
+
+// اللعب على جهاز واحد: الطرف التاني يرد على العرض فوراً من غير ما يستنى دوره
+function askLocalTrade(trade) {
+  const from = App.state.players.find((p) => p.id === trade.fromId);
+  const to = App.state.players.find((p) => p.id === trade.toId);
+  const list = (side) => [...side.properties.map((id) => App.state.defs.properties[id].ar), side.cash ? side.cash + ' ج' : '']
+    .filter(Boolean).join('، ') || 'لا شيء';
+  const entry = openModal({
+    title: 'عرض صفقة',
+    body: `<p>ادّي الجهاز لـ <b>${escapeHtml(to.name)}</b></p>
+      <p>${escapeHtml(from.name)} هيديك: <b>${list(trade.offer)}</b></p><p>وعايز منك: <b>${list(trade.request)}</b></p>`,
+    footer: '<div class="row end"><button class="btn ghost" id="lt-no" type="button">رفض</button><button class="btn green" id="lt-yes" type="button">قبول</button></div>'
+  });
+  const answer = (type) => {
+    closeModal(entry);
+    const res = applyAction(App.state, to.id, { type, tradeId: trade.id });
+    if (!res.ok) { toast(res.error, 'err'); return; }
+    setState(res.state);
+    playEvents(res.events);
+    renderAll();
+    syncPhaseUI();
+  };
+  entry.modal.querySelector('#lt-no').addEventListener('click', () => answer('rejectTrade'));
+  entry.modal.querySelector('#lt-yes').addEventListener('click', () => answer('acceptTrade'));
 }
 
 function onActionButton(action) {
@@ -774,6 +802,7 @@ function hostCallbacks(statusEl) {
       }
     },
     onPlayers: (players) => { if (App.host) App.lobby = { ...(App.lobby || {}), players }; },
+    onChat: (chat) => addChatMessage(chat, chat.playerId === App.myPlayerId),
     onPaused: (paused, reason) => { if (paused) showPause(reason); else hidePause(); }
   };
 }
@@ -865,6 +894,7 @@ function clientCallbacks(statusEl) {
       else if (s === 'connected') showConnBanner('', 'ok');
     },
     onQuality: (rtt) => { App.rtt = rtt; updateConnChip(); },
+    onChat: (chat) => addChatMessage(chat, chat.playerId === App.myPlayerId),
     onPaused: (reason) => showPause(reason),
     onResumed: () => { hidePause(); toast('استؤنفت اللعبة', 'ok'); },
     onKicked: (reason) => {
@@ -1246,7 +1276,7 @@ function openHelp() {
       <h3>الدور</h3>
       <p>ارمِ النرد، تحرّك بعدد الخانات، ثم إما تشتري العقار الذي تقف عليه أو تدفع الإيجار لمالكه. لو رميت مزدوجاً تلعب مرة أخرى، وثلاث مزدوجات متتالية ترسلك إلى السجن.</p>
       <h3>البناء</h3>
-      <p>لو امتلكت كل دول المجموعة اللونية يمكنك بناء ٣ بيوت ثم فندق، والإيجار يتضاعف مع كل مبنى. اضغط على العقار لترى تفاصيله وخيارات التطوير.</p>
+      <p>لو امتلكت دولتين من نفس اللون يمكنك بناء ٣ بيوت ثم فندق، والإيجار يتضاعف مع كل مبنى. اضغط على العقار لترى تفاصيله وخيارات التطوير.</p>
       <h3>الرهن العقاري</h3>
       <p>تقدر ترهن عقاراً للبنك مقابل نسبة من سعره (٥٠٪ افتراضياً) لو مفيش عليه مبانٍ. العقار المرهون لا يُحصَّل منه إيجار ولا يمكن البناء عليه أو تداوله. لفك الرهن تدفع الأصل + فائدة + رسوم، وكلها قابلة للتعديل في القواعد.</p>
       <h3>القروض</h3>
@@ -1407,6 +1437,7 @@ function wireEvents() {
   });
   document.getElementById('btn-home').addEventListener('click', () => {
     if (App.host) { App.host.leave({ handoff: false }); App.host = null; }
+    resetChat();
     if (App.client) { App.client.leave(); App.client = null; }
     App.state = null;
     App.mode = 'local';
@@ -1503,6 +1534,7 @@ function wireEvents() {
   });
   document.getElementById('lobby-leave').addEventListener('click', () => {
     if (App.host) { App.host.leave({ handoff: true }); App.host = null; }
+    resetChat();
     if (App.client) { App.client.leave(); App.client = null; }
     document.getElementById('chip-room').classList.add('hidden');
     clearIdentity();
@@ -1527,6 +1559,7 @@ function wireEvents() {
   });
   document.getElementById('pause-menu').addEventListener('click', () => {
     hidePause();
+    resetChat();
     if (App.client) { App.client.leave(); App.client = null; }
     showScreen('menu');
   });
@@ -1615,3 +1648,25 @@ window.__BEH__ = {
   openBankDashboard,
   showResults
 };
+
+/* ------------------------------ قفل وفتح اللوحات الجانبية ------------------------------ */
+document.querySelectorAll('.panel-tab').forEach((tab) => {
+  const cls = tab.dataset.panel;
+  const layout = document.querySelector('.game-layout');
+  const apply = (closed) => {
+    layout.classList.toggle(cls, closed);
+    tab.setAttribute('aria-expanded', String(!closed));
+  };
+  try { apply(localStorage.getItem('beh-' + cls) === '1'); } catch { /* التخزين غير متاح */ }
+  tab.addEventListener('click', () => {
+    const closed = !layout.classList.contains(cls);
+    apply(closed);
+    try { localStorage.setItem('beh-' + cls, closed ? '1' : '0'); } catch { /* التخزين غير متاح */ }
+  });
+});
+
+initChat((text) => {
+  const ok = App.role === 'host' ? App.host && App.host.submitChat(App.myPlayerId || 'host', text) : App.client && App.client.sendChat(text);
+  if (!ok) toast('الرسالة ما اتبعتتش، استنى ثانية وجرّب', 'err');
+  return !!ok;
+});

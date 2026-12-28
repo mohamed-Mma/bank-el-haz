@@ -27,7 +27,8 @@ export const MSG = {
   MIGRATION_ACK: 'MIGRATION_ACK',
   PAUSED: 'PAUSED',
   RESUMED: 'RESUMED',
-  DIAG: 'DIAG'
+  DIAG: 'DIAG',
+  CHAT: 'CHAT'
 };
 
 let seq = 0;

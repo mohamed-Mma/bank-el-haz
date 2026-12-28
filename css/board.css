@@ -296,3 +296,59 @@
 .results-table th, .results-table td { padding: 9px 10px; text-align: start; font-size: 13.5px; border-bottom: 1px solid #ece1c8; }
 .results-table th { background: #123a80; color: #fff; font-size: 13px; }
 .results-table tr.win td { background: #fff6d6; font-weight: 800; }
+
+/* قطع اللاعبين: أكبر، ودور اللاعب الحالي بيلمع */
+.tile.active-here { overflow: visible; z-index: 4; }
+.tile .tokens { z-index: 3; align-items: flex-end; flex-wrap: nowrap; }
+.tile .tokens .pawn { position: relative; display: block; line-height: 0; }
+.tile .tokens .pawn svg { position: relative; width: clamp(14px, 2.4vw, 32px); height: auto; filter: drop-shadow(0 2px 3px rgba(0,0,0,.65)); }
+.tile .tokens .pawn.crowd { margin-inline: -2px; }
+.tile .tokens .pawn.crowd svg { width: clamp(11px, 1.7vw, 24px); }
+.tile .tokens .pawn.active { z-index: 2; }
+.tile .tokens .pawn.active svg { width: clamp(17px, 2.9vw, 38px); animation: pawn-bob 1s ease-in-out infinite; }
+.tile .tokens .pawn.active::before { content: ""; position: absolute; left: 50%; bottom: -3px; width: 130%; aspect-ratio: 2 / 1; translate: -50% 0; border: 2px solid #fff; border-radius: 50%; background: var(--c); animation: pawn-ring 1.4s ease-out infinite; }
+@keyframes pawn-bob { 50% { transform: translateY(-4px); } }
+@keyframes pawn-ring { from { scale: .7; opacity: .9; } to { scale: 1.5; opacity: 0; } }
+@media (max-width: 700px) { .tile .tokens .pawn svg { width: 14px; } .tile .tokens .pawn.active svg { width: 18px; } }
+@media (prefers-reduced-motion: reduce) { .tile .tokens .pawn svg, .tile .tokens .pawn::before { animation: none !important; } }
+
+/* اللوحات الجانبية القابلة للقفل */
+.panel-tab { position: fixed; top: 50%; translate: 0 -50%; z-index: 40; width: 34px; height: 64px; display: grid; place-items: center; cursor: pointer; color: #ffe7a0; background: #123a80; border: 2px solid var(--gold); }
+.panel-tab.right { right: 0; border-radius: 14px 0 0 14px; border-right: 0; }
+.panel-tab.left { left: 0; border-radius: 0 14px 14px 0; border-left: 0; }
+.panel-tab svg { width: 20px; height: 20px; transition: rotate .2s; }
+.panel-tab[aria-expanded="false"] svg { rotate: 180deg; }
+#screen-game .game-layout { padding-inline: 26px; }
+.game-layout.hide-side { grid-template-columns: minmax(0, 1fr) 300px; grid-template-areas: "board bank"; }
+.game-layout.hide-bank { grid-template-columns: 268px minmax(0, 1fr); grid-template-areas: "side board"; }
+.game-layout.hide-side.hide-bank { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board"; }
+.game-layout.hide-bank .game-bank { display: none; }
+/* النرد وأزرار الدور بيفضلوا ظاهرين حتى لو اللوحة اليمين مقفولة */
+.game-layout.hide-side .game-side { display: contents; }
+.game-layout.hide-side .game-side > #players, .game-layout.hide-side .log-panel { display: none; }
+.game-layout.hide-side .turn-bar { position: fixed; z-index: 30; right: 42px; bottom: 12px; width: 230px; }
+.game-layout.hide-side .trade-banner:not(.hidden) { position: fixed; z-index: 30; right: 42px; top: 80px; width: 260px; }
+@media (min-width: 901px) { .game-layout.hide-side .board-wrap, .game-layout.hide-bank .board-wrap { width: 100%; max-width: calc(100vh - 110px); justify-self: center; } }
+@media (max-width: 1180px) {
+  .game-layout.hide-side { grid-template-areas: "board bank"; }
+  .game-layout.hide-bank { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board" "side"; }
+  .game-layout.hide-side.hide-bank { grid-template-areas: "board"; }
+}
+@media (max-width: 900px) {
+  .game-layout.hide-side { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board" "bank"; padding-bottom: 180px; }
+  .game-layout.hide-side .turn-bar { right: 8px; left: 8px; width: auto; }
+}
+
+/* الشات */
+.chat { position: fixed; z-index: 45; left: 12px; bottom: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.chat[hidden], .chat [hidden] { display: none; }
+.chat-toggle { position: relative; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #ffe7a0; background: #123a80; border: 2px solid var(--gold); }
+.chat-toggle svg { width: 26px; height: 26px; }
+.chat-badge { position: absolute; top: -4px; right: -4px; min-width: 20px; border-radius: 10px; background: #d84343; color: #fff; font-size: 12px; line-height: 20px; }
+.chat-box { width: min(300px, calc(100vw - 24px)); padding: 10px; border-radius: 14px; background: #fffdf6; color: #1c2333; border: 2px solid var(--gold); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.chat-list { height: min(220px, 35vh); overflow-y: auto; overflow-wrap: anywhere; font-size: 14px; }
+.chat-list p { margin: 0 0 6px; }
+.chat-quick { display: flex; gap: 4px; overflow-x: auto; padding: 6px 0; }
+.chat-quick button { flex: none; cursor: pointer; border: 1px solid var(--gold); border-radius: 12px; background: #fff; color: inherit; font: inherit; font-size: 12px; padding: 3px 8px; }
+.chat-form { display: flex; gap: 6px; }
+.chat-form input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 6px 8px; border-radius: 8px; border: 1px solid #b9b29c; }

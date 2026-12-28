@@ -24,6 +24,8 @@ export class HostSession {
     this.onPeerStatus = onPeerStatus || (() => {});
     this.onPlayers = onPlayers || (() => {});
     this.onPaused = onPaused || (() => {});
+    this.onChat = options.onChat || (() => {});
+    this.chatLast = new Map();
     this.peers = new PeerManager();
     this.roomCode = null;
     this.gameId = 'game-' + Date.now().toString(36);
@@ -182,6 +184,12 @@ export class HostSession {
       case MSG.ACTION:
         this.handleAction(playerId, msg);
         break;
+      case MSG.CHAT: {
+        // هوية المرسل من الاتصال نفسه، مش من محتوى الرسالة
+        const senderId = playerId;
+        if (senderId) this.submitChat(senderId, msg.payload && msg.payload.text);
+        break;
+      }
       case MSG.PING:
         this.peers.send(conn, makeMessage(MSG.PONG, 'host', this.gameId, { t: msg.ts }));
         break;
@@ -313,6 +321,18 @@ export class HostSession {
       return;
     }
     this.submitAction(playerId, action, true);
+  }
+
+  submitChat(playerId, raw) {
+    const player = this.players.find((p) => p.id === playerId);
+    const text = typeof raw === 'string' ? raw.trim().slice(0, 120) : '';
+    if (!player || !text) return false;
+    if (Date.now() - (this.chatLast.get(playerId) || 0) < 800) return false;
+    this.chatLast.set(playerId, Date.now());
+    const chat = { playerId, name: player.name, color: player.color, text };
+    this.broadcast(makeMessage(MSG.CHAT, 'host', this.gameId, chat));
+    this.onChat(chat);
+    return true;
   }
 
   submitAction(playerId, action, fromRemote = false) {

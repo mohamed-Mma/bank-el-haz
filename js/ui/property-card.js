@@ -1,6 +1,6 @@
 // بطاقة العقار (كرت الدولة) مع حالة الرهن والقيمة السوقية
 import { escapeHtml } from './player-panel.js';
-import { computeRent, canBuild, mortgageValue, mortgageRepayCost, sellToBankValue, buildingValue } from '../engine/rules.js';
+import { computeRent, canBuild, mortgageValue, mortgageRepayCost, sellToBankValue, buildingValue, nextBuildCost } from '../engine/rules.js';
 
 export function propertyCardHtml(state, propId, opts = {}) {
   const def = state.defs.properties[propId];
@@ -27,7 +27,7 @@ export function propertyCardHtml(state, propId, opts = {}) {
         <div class="pc-row">سعر الشراء<b>${def.price} ج</b></div>
         <div class="pc-row">الإيجار الحالي<b>${rent} ج</b></div>
         <div class="pc-row">الإيجار الأساسي<b>${def.baseRent} ج</b></div>
-        <div class="pc-row">تكلفة التطوير<b>${def.devCost} ج</b></div>
+        <div class="pc-row">${st.hotel ? 'التطوير<b>مكتمل</b>' : `${st.houses >= state.rules.housesMax ? 'تكلفة الفندق' : 'تكلفة البيت'}<b>${nextBuildCost(state, propId)} ج</b>`}</div>
         <div class="pc-row">المستوى<b>${level}</b></div>
         <div class="pc-row">قيمة الرهن<b>${mortgageValue(state, propId)} ج</b></div>
         <div class="pc-row">فك الرهن<b>${repay.total} ج</b></div>

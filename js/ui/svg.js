@@ -198,7 +198,9 @@ export function token(color = '#d84343', size = 26) {
       <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="${color}"/></linearGradient></defs>
     <ellipse cx="20" cy="46" rx="13" ry="4" fill="#000" opacity=".25"/>
     <path d="M20 6c7 0 11 5 11 11 0 4-2 6-2 10 0 5 5 7 5 14H6c0-7 5-9 5-14 0-4-2-6-2-10C9 11 13 6 20 6z"
-      fill="url(#${g})" stroke="${color}" stroke-width="2.4" stroke-linejoin="round"/>
+      fill="url(#${g})" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M20 6c7 0 11 5 11 11 0 4-2 6-2 10 0 5 5 7 5 14H6c0-7 5-9 5-14 0-4-2-6-2-10C9 11 13 6 20 6z"
+      fill="${color}" stroke="#10151f" stroke-width="1.6"/>
     <circle cx="20" cy="16" r="3.4" fill="#fff" opacity=".85"/>`,
   `width="${size}" height="${size * 1.3}" role="img" aria-label="قطعة لاعب"`);
 }

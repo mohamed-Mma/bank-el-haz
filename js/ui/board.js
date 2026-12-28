@@ -142,10 +142,12 @@ export function updateBoard(refs, state, options = {}) {
     const holder = el.querySelector('.tokens');
     if (!holder) continue;
     const players = byTile.get(index) || [];
-    const sig = players.map((p) => p.id).join(',');
+    const activeId = state.players[state.currentIndex]?.id;
+    el.classList.toggle('active-here', players.some((p) => p.id === activeId));
+    const sig = players.map((p) => p.id).join(',') + '|' + activeId;
     if (holder.dataset.sig === sig) continue;
     holder.dataset.sig = sig;
-    holder.innerHTML = players.map((p) => svg.token(colorHex(p.color), 16)).join('');
+    holder.innerHTML = players.map((p) => `<span class="pawn${p.id === activeId ? ' active' : ''}${players.length > 1 ? ' crowd' : ''}" style="--c:${colorHex(p.color)}">${svg.token(colorHex(p.color), 16)}</span>`).join('');
   }
 
   const t = document.getElementById('cs-treasury');

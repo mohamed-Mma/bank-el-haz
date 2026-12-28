@@ -50,6 +50,7 @@ export const DEFAULT_RULES = {
   // البناء
   building: {
     requireFullGroup: true,
+    minGroupOwned: 2,          // يكفي تملك دولتين من اللون علشان تطور
     evenBuild: false,          // البناء المتوازن (لا يزيد الفرق بين عقارات المجموعة عن 1)
     hotelRequiresMaxHouses: true
   },
@@ -147,8 +148,8 @@ export function canBuild(state, playerId, propId) {
   if (!def || !p || !player) return { ok: false, reason: 'العقار غير موجود' };
   if (p.owner !== playerId) return { ok: false, reason: 'العقار ليس ملكك' };
   if (p.mortgaged) return { ok: false, reason: 'العقار مرهون — لا يمكن البناء عليه قبل فك الرهن' };
-  if (state.rules.building.requireFullGroup && !ownsFullGroup(state, playerId, def.group)) {
-    return { ok: false, reason: 'لازم تملك كل دول المجموعة الأول' };
+  if (state.rules.building.requireFullGroup && !ownsEnoughOfGroup(state, playerId, def.group)) {
+    return { ok: false, reason: `لازم تملك ${state.rules.building.minGroupOwned} دول من نفس اللون الأول` };
   }
   if (p.hotel) return { ok: false, reason: 'العقار وصل لفندق بالفعل' };
   if (!state.rules.hotelAllowed && p.houses >= state.rules.housesMax) {
@@ -256,4 +257,10 @@ export function rentalIncome(state, playerId) {
     if (state.props[id].owner === playerId) total += computeRent(state, id);
   }
   return total;
+}
+
+export function ownsEnoughOfGroup(state, playerId, group) {
+  const ids = Object.keys(state.defs.properties).filter((id) => state.defs.properties[id].group === group);
+  const need = Math.min(state.rules.building.minGroupOwned || ids.length, ids.length);
+  return ids.filter((id) => state.props[id] && state.props[id].owner === playerId).length >= need;
 }

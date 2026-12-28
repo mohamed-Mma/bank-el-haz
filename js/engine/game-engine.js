@@ -20,7 +20,7 @@ export const ACTION_TYPES = [
 ];
 
 // الإجراءات التي يمكن أن يرسلها لاعب ليس صاحب الدور (ردود على عروض)
-const RESPONSE_ACTIONS = ['acceptTrade', 'rejectTrade', 'cancelTrade'];
+const RESPONSE_ACTIONS = ['proposeTrade', 'acceptTrade', 'rejectTrade', 'cancelTrade'];
 
 export function createGame(defs, options = {}) {
   const rules = mergeRules(options.rules);
@@ -282,9 +282,9 @@ export function applyAction(state0, playerId, action) {
       break;
     }
     case 'proposeTrade': {
-      const res = proposeTrade(state, player, { toId: action.toId, offer: action.offer, request: action.request }, events);
+      const res = proposeTrade(state, actor, { toId: action.toId, offer: action.offer, request: action.request }, events);
       if (!res.ok) return fail(res.reason);
-      recordEvent(state, 'trade', `${player.name} عرض صفقة على ${state.players.find((p) => p.id === action.toId).name}`, { tradeId: res.trade.id });
+      recordEvent(state, 'trade', `${actor.name} عرض صفقة على ${state.players.find((p) => p.id === action.toId).name}`, { tradeId: res.trade.id });
       result = { ok: true, state, events, trade: res.trade };
       break;
     }

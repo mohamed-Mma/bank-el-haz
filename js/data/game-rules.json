@@ -135,6 +135,7 @@
   },
   "building": {
     "requireFullGroup": true,
+    "minGroupOwned": 2,
     "evenBuild": false,
     "hotelRequiresMaxHouses": true
   },
