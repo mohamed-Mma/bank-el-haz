@@ -24,7 +24,6 @@ export function validateSide(state, playerId, side, label) {
     if (st.mortgaged) return { ok: false, reason: `${state.defs.properties[id].ar} مرهون — لا يمكن تداوله قبل فك الرهن` };
     if (st.houses > 0 || st.hotel) return { ok: false, reason: `${state.defs.properties[id].ar} عليه مبانٍ — بِع المباني قبل تداوله` };
   }
-  if (!props.length && cash === 0) return { ok: false, reason: 'العرض فارغ: أضف عقاراً أو مبلغاً نقدياً' };
   return { ok: true, props, cash };
 }
 
@@ -43,6 +42,11 @@ export function proposeTrade(state, player, payload, events) {
   if (!offerCheck.ok) return offerCheck;
   const requestCheck = validateSide(state, to.id, request, to.name);
   if (!requestCheck.ok) return requestCheck;
+
+  // ناحية واحدة ممكن تكون فاضية (هدية أو طلب)، المرفوض إن الاتنين يبقوا فاضيين
+  if (!offerCheck.props.length && !offerCheck.cash && !requestCheck.props.length && !requestCheck.cash) {
+    return { ok: false, reason: 'العرض فارغ: أضف عقاراً أو مبلغاً نقدياً' };
+  }
 
   const overlap = offer.properties.filter((id) => request.properties.includes(id));
   if (overlap.length) return { ok: false, reason: 'نفس العقار لا يمكن أن يكون في العرض والطلب معاً' };
