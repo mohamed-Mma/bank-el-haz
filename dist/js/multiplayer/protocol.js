@@ -28,7 +28,8 @@ export const MSG = {
   PAUSED: 'PAUSED',
   RESUMED: 'RESUMED',
   DIAG: 'DIAG',
-  CHAT: 'CHAT'
+  CHAT: 'CHAT',
+  CALL: 'CALL'
 };
 
 let seq = 0;

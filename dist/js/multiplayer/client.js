@@ -42,6 +42,7 @@ export class ClientSession {
     this.onKicked = handlers.onKicked || (() => {});
     this.onQuality = handlers.onQuality || (() => {});
     this.onChat = handlers.onChat || (() => {});
+    this.onCall = handlers.onCall || (() => {});
   }
 
   async join(roomCode, profile) {
@@ -172,6 +173,9 @@ export class ClientSession {
       case MSG.CHAT:
         this.onChat(msg.payload || {});
         break;
+      case MSG.CALL:
+        this.onCall(msg.payload || {});
+        break;
       case MSG.ERROR:
         this.onError({ code: 'ACTION', message: msg.payload.reason || 'إجراء غير صالح' });
         break;
@@ -239,6 +243,10 @@ export class ClientSession {
   sendChat(text) {
     if (!this.conn || !this.conn.open) return false;
     return this.peers.send(this.conn, makeMessage(MSG.CHAT, this.playerId || 'client', this.gameId || 'game', { text }));
+  }
+
+  sendCall(data) {
+    return this.peers.send(this.conn, makeMessage(MSG.CALL, this.playerId || 'client', this.gameId || 'game', data));
   }
 
   setReady(ready) {

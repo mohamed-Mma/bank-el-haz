@@ -1,4 +1,5 @@
 import { initChat, addChatMessage, showChat, resetChat } from './ui/chat.js';
+import { initCall, onCallSignal, showCall, resetCall } from './ui/call.js';
 // ============ بنك الحظ — وحدة التحكم الرئيسية ============
 import { APP, PLAYER_COLORS } from './config.js';
 import { Settings, HistoryStore } from './services/storage/local-storage.js';
@@ -252,6 +253,7 @@ function renderAll() {
   renderTurnBar();
   renderTradeBanner();
   showChat(App.mode === 'online');
+  showCall(App.mode === 'online');
   const cur = state.players[state.currentIndex];
   document.getElementById('chip-turn').textContent = `دور ${cur.name} · ${state.turnNumber}`;
   document.getElementById('deck-court-count').textContent = ` (${state.decks.court.draw.length})`;
@@ -803,6 +805,7 @@ function hostCallbacks(statusEl) {
     },
     onPlayers: (players) => { if (App.host) App.lobby = { ...(App.lobby || {}), players }; },
     onChat: (chat) => addChatMessage(chat, chat.playerId === App.myPlayerId),
+    onCall: onCallSignal,
     onPaused: (paused, reason) => { if (paused) showPause(reason); else hidePause(); }
   };
 }
@@ -895,6 +898,7 @@ function clientCallbacks(statusEl) {
     },
     onQuality: (rtt) => { App.rtt = rtt; updateConnChip(); },
     onChat: (chat) => addChatMessage(chat, chat.playerId === App.myPlayerId),
+    onCall: onCallSignal,
     onPaused: (reason) => showPause(reason),
     onResumed: () => { hidePause(); toast('استؤنفت اللعبة', 'ok'); },
     onKicked: (reason) => {
@@ -1438,6 +1442,7 @@ function wireEvents() {
   document.getElementById('btn-home').addEventListener('click', () => {
     if (App.host) { App.host.leave({ handoff: false }); App.host = null; }
     resetChat();
+    resetCall();
     if (App.client) { App.client.leave(); App.client = null; }
     App.state = null;
     App.mode = 'local';
@@ -1535,6 +1540,7 @@ function wireEvents() {
   document.getElementById('lobby-leave').addEventListener('click', () => {
     if (App.host) { App.host.leave({ handoff: true }); App.host = null; }
     resetChat();
+    resetCall();
     if (App.client) { App.client.leave(); App.client = null; }
     document.getElementById('chip-room').classList.add('hidden');
     clearIdentity();
@@ -1560,6 +1566,7 @@ function wireEvents() {
   document.getElementById('pause-menu').addEventListener('click', () => {
     hidePause();
     resetChat();
+    resetCall();
     if (App.client) { App.client.leave(); App.client = null; }
     showScreen('menu');
   });
@@ -1669,4 +1676,10 @@ initChat((text) => {
   const ok = App.role === 'host' ? App.host && App.host.submitChat(App.myPlayerId || 'host', text) : App.client && App.client.sendChat(text);
   if (!ok) toast('الرسالة ما اتبعتتش، استنى ثانية وجرّب', 'err');
   return !!ok;
+});
+
+initCall({
+  send: (data) => App.role === 'host' ? !!App.host && App.host.submitCall(App.myPlayerId || 'host', data) : !!App.client && App.client.sendCall(data),
+  me: () => App.myPlayerId || (App.role === 'host' ? 'host' : null),
+  onError: (text) => toast(text, 'err')
 });

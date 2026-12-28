@@ -25,6 +25,7 @@ export class HostSession {
     this.onPlayers = onPlayers || (() => {});
     this.onPaused = onPaused || (() => {});
     this.onChat = options.onChat || (() => {});
+    this.onCall = options.onCall || (() => {});
     this.chatLast = new Map();
     this.peers = new PeerManager();
     this.roomCode = null;
@@ -190,6 +191,9 @@ export class HostSession {
         if (senderId) this.submitChat(senderId, msg.payload && msg.payload.text);
         break;
       }
+      case MSG.CALL:
+        this.submitCall(playerId, msg.payload);
+        break;
       case MSG.PING:
         this.peers.send(conn, makeMessage(MSG.PONG, 'host', this.gameId, { t: msg.ts }));
         break;
@@ -321,6 +325,17 @@ export class HostSession {
       return;
     }
     this.submitAction(playerId, action, true);
+  }
+
+  // توزيع حالة المكالمة على الكل؛ الصوت والفيديو نفسهم بيروحوا مباشرة بين اللاعبين
+  submitCall(playerId, data) {
+    const player = this.players.find((p) => p.id === playerId);
+    if (!player || !data) return false;
+    const valid = typeof data.peerId === 'string' && /^[\w-]{1,64}$/.test(data.peerId);
+    const call = { playerId, name: player.name, peerId: valid ? data.peerId : null, mic: !!data.mic, cam: !!data.cam };
+    this.broadcast(makeMessage(MSG.CALL, 'host', this.gameId, call));
+    this.onCall(call);
+    return true;
   }
 
   submitChat(playerId, raw) {

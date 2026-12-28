@@ -4,7 +4,7 @@ const browserGlobals = {
   localStorage: 'readonly', sessionStorage: 'readonly', fetch: 'readonly', URL: 'readonly',
   setTimeout: 'readonly', clearTimeout: 'readonly', setInterval: 'readonly', clearInterval: 'readonly',
   console: 'readonly', crypto: 'readonly', structuredClone: 'readonly', performance: 'readonly',
-  AudioContext: 'readonly', RTCPeerConnection: 'readonly', Image: 'readonly', CustomEvent: 'readonly',
+  AudioContext: 'readonly', RTCPeerConnection: 'readonly', MediaStream: 'readonly', Image: 'readonly', CustomEvent: 'readonly',
   Peer: 'readonly', WebSocket: 'readonly', matchMedia: 'readonly'
 };
 
