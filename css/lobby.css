@@ -21,7 +21,7 @@
   color: var(--gold);
   text-shadow: 0 3px 0 rgba(0, 0, 0, .4);
   direction: ltr;
-  font-family: 'Cairo', monospace;
+  font-family: var(--font);
 }
 .room-code-box .label { font-size: 13px; color: #cfe0ff; }
 

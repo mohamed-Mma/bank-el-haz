@@ -1,5 +1,5 @@
 /* ============ بنك الحظ — الأنماط الأساسية ============ */
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@800&display=swap');
 
 :root {
   --navy: #0b2450;
@@ -18,8 +18,8 @@
   --shadow: 0 10px 26px rgba(4, 18, 46, .22);
   --radius: 14px;
   --panel: rgba(255, 255, 255, .96);
-  --font: 'Cairo', 'Tajawal', 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Amiri', 'Cairo', serif;
+  --font: 'Almarai', 'Segoe UI', system-ui, sans-serif;
+  --font-display: var(--font);
 }
 
 * { box-sizing: border-box; }
@@ -42,7 +42,10 @@ body {
   direction: rtl;
 }
 
-button, input, select, textarea { font-family: inherit; }
+button, input, select, textarea { font-family: inherit; font-weight: 800; }
+
+/* كتابة الـ SVG (اللوجو ورسومات اللوحة) بنفس خط اللعبة */
+svg text { font-family: var(--font); }
 
 .app-shell {
   max-width: 1500px;

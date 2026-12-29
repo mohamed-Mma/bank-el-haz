@@ -1,0 +1,117 @@
+/* ============ الموبايل والشاشات الصغيرة ============
+   الملف ده آخر ملف بيتحمّل، وكل اللي فيه جوه media queries
+   يعني شكل اللاب مش بيتأثر. */
+
+/* ---------- موبايل وتابلت صغير (طولي) ---------- */
+@media (max-width: 900px) {
+  .app-shell {
+    padding: 8px max(6px, env(safe-area-inset-right)) 24px max(6px, env(safe-area-inset-left));
+  }
+  .topbar { gap: 6px; padding: 6px 8px; margin-bottom: 8px; }
+  .topbar .brand img { width: 30px; height: 30px; }
+  .topbar .brand-text b { font-size: 15px; }
+  .topbar .chip { padding: 3px 8px; font-size: 12px; }
+
+  /* أزرار قفل اللوحات مالهاش لازمة على الموبايل */
+  #screen-game .panel-tab { display: none; }
+
+  /* كل حاجة تحت بعض: اللوحة، النرد، اللاعبين، البنك */
+  #screen-game .game-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 0;
+  }
+  #screen-game .game-side { display: contents; }
+  #screen-game .board-wrap { order: 1; width: 100%; max-width: 560px; align-self: center; padding: 4px; border-width: 2px; border-radius: 10px; }
+  #screen-game .turn-bar { order: 2; }
+  #screen-game .trade-banner { order: 3; position: static; width: auto; }
+  #screen-game #players { order: 4; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #screen-game .game-bank { order: 5; display: flex; }
+  #screen-game .log-panel { order: 6; display: block; }
+
+  /* النرد وأزرار الدور ثابتين تحت الإيد */
+  #screen-game .turn-bar {
+    position: sticky;
+    inset: auto 0 max(6px, env(safe-area-inset-bottom)) 0;
+    z-index: 30;
+    width: auto;
+    gap: 8px;
+    padding: 8px;
+    justify-content: center;
+  }
+  .turn-bar .action-bar { width: 100%; justify-content: center; }
+  .turn-bar .action-bar .btn { flex: 1 1 130px; min-height: 44px; }
+
+  /* اللوحة كاملة على قد الشاشة، وأطول شوية عشان الخانات تبان */
+  .board { container-type: inline-size; aspect-ratio: 4 / 5; gap: 1px; }
+  .tile { font-size: clamp(5.4px, 1.9cqw, 11px); padding: 1px; gap: 0; }
+  .tile .name { max-width: 100%; line-height: 1.15; }
+  .tile .price { display: block; }
+  .tile .price::after { content: none; }
+  .tile .flag { width: 84%; margin-top: 1px; }
+  .tile .art { width: 66%; }
+  .tile .band { height: 9%; min-height: 4px; }
+  .tile .buildings svg { width: 5px; height: 5px; }
+  .tile .tokens .pawn svg,
+  .tile .tokens .pawn.crowd svg { width: clamp(9px, 3.4cqw, 18px); }
+  .tile .tokens .pawn.active svg { width: clamp(12px, 4.4cqw, 22px); }
+
+  /* شاشة الإعدادات والنوافذ */
+  .field { min-width: 0; }
+  .field input, .field select, .player-setup-row input { font-size: 16px; min-width: 0; width: 100%; }
+
+  /* مساحة لزرار الإغلاق عشان ما يغطيش العنوان */
+  .modal h2, .modal h3 { padding-inline-start: 40px; }
+
+  /* الشات والمكالمة فوق شريط النرد */
+  .chat, .call { bottom: calc(150px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 480px) {
+  .menu-hero { padding-top: 64px; padding-bottom: 80px; }
+  .menu-hero .menu-actions .btn { width: 100%; }
+  .menu-deco.chest, .menu-deco.dice { width: 56px; }
+  .menu-deco.notes, .menu-deco.bank { width: 68px; }
+  .menu-deco svg { width: 100%; height: auto; display: block; }
+  .panel { padding: 12px; }
+  .player-setup-row { grid-template-columns: 26px minmax(0, 1fr); }
+  .player-setup-row > :nth-child(n+3) { grid-column: 1 / -1; }
+  .field.grow { flex-basis: 100%; }
+}
+
+@media (max-width: 360px) {
+  #screen-game #players { grid-template-columns: 1fr; }
+}
+
+/* ---------- الموبايل بالعرض ---------- */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1000px) {
+  #screen-game .game-layout {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-auto-rows: max-content;
+    align-items: start;
+  }
+  /* اللوحة على اليسار بطول الشاشة، والنرد جنبها */
+  #screen-game .board-wrap {
+    grid-column: 1;
+    grid-row: 1 / span 5;
+    width: calc(100vh - 12px);
+    width: calc(100dvh - 12px);
+    position: sticky;
+    top: 6px;
+    align-self: start;
+  }
+  .board { aspect-ratio: 1 / 1; }
+  .tile .price { display: none; }
+  .tile .flag { width: 68%; }
+  #screen-game .turn-bar,
+  #screen-game .trade-banner,
+  #screen-game #players,
+  #screen-game .game-bank,
+  #screen-game .log-panel { grid-column: 2; }
+  #screen-game .turn-bar { position: static; }
+  #screen-game #players { grid-template-columns: 1fr; }
+  .chat, .call { bottom: 12px; }
+}
